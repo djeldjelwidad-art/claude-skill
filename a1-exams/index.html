@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deutsch A1 Prüfungstraining</title>
+<meta name="claude:search" content="Interactive German A1 practice exams in the Start Deutsch 1 format: four complete model tests with listening audio, reading, writing and speaking. Learners play the recordings, answer multiple-choice and true/false questions, fill in forms, write short messages and practise speaking with prompt cards and model answers, then see a score out of 100. Styled like a printed exam booklet with a red cover band.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exam-official, encouraging; nothing decorative that distracts a nervous learner.
+   IDEA: the printed exam booklet + Antwortbogen: red cover band, numbered tasks, boxes to tick.
+   PICTURE: the live exam itself – the task sheet with its answer boxes and audio plates.
+   COLOUR and TYPE: white paper, black ink, cover red #b3121a, marker gold #f5b700; Fira Sans + Source Serif 4 for reading texts.
+   LAYOUT: one column sheet up to 980px; sticky section tabs; tasks stacked as numbered cards. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#121214);--paper:light-dark(#ffffff,#1b1b1f);--ink:light-dark(#141414,#ececec);
+ --mut:light-dark(#5b5b60,#a3a3ab);--line:light-dark(#dcdce0,#34343a);--soft:light-dark(#f4f4f6,#232328);
+ --red:light-dark(#b3121a,#e0464d);--redbg:light-dark(#b3121a,#7d0e13);--gold:#f5b700;
+ --ok:light-dark(#11733b,#4ccf83);--okbg:light-dark(#e6f5ec,#15301f);--bad:light-dark(#b3121a,#ff7a7f);--badbg:light-dark(#fdeaea,#3a1517)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cover{background:var(--redbg);color:#fff;padding:clamp(22px,4vw,44px) max(5vw,16px) 0}
+.cover .in,.wrap{max-width:980px;margin:0 auto}
+.cover h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.cover p{margin:0 0 18px;max-width:62ch;opacity:.92}
+.crumb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.crumb button{background:rgba(255,255,255,.14);border:0;border-radius:8px;padding:8px 14px;color:#fff;min-height:40px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:8px}
+.tabs button{flex:none;border:0;background:rgba(255,255,255,.12);color:#fff;padding:12px 18px;border-radius:10px 10px 0 0;font-weight:500;min-height:46px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:700}
+.tabs .pts{font-size:13px;opacity:.8;margin-left:6px}
+.wrap{padding:26px max(5vw,16px) 80px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--soft);margin-bottom:22px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px}
+.timer.low{color:var(--red)}
+h2{font-size:28px;line-height:1.1;margin:34px 0 6px}
+h3{font-size:20px;margin:0 0 4px}
+.instr{color:var(--mut);margin:0 0 16px;max-width:70ch}
+.task{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:18px;margin:0 0 14px}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;margin-right:10px;flex:none}
+.qrow{display:flex;align-items:flex-start;gap:4px;margin-bottom:12px}
+.qrow .q{font-weight:500;padding-top:4px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:10px 14px;min-height:48px;background:none;text-align:left;width:100%}
+.opt b{display:inline-grid;place-items:center;width:28px;height:28px;border:2px solid currentColor;border-radius:6px;flex:none;font-size:14px}
+.opt[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+.opt[aria-pressed=true] b{background:var(--gold);border-color:var(--gold);color:#141414}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.rf{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:360px}
+.rf .opt{justify-content:center}
+.player{display:flex;align-items:center;gap:12px;border-radius:12px;background:var(--soft);padding:10px 12px;margin-bottom:12px}
+.play{width:48px;height:48px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.play:disabled{background:var(--mut);cursor:not-allowed}
+.play svg{width:20px;height:20px}
+.track{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--red)}
+.plays{font-size:13px;color:var(--mut);white-space:nowrap}
+.tx{margin-top:12px;padding:12px 14px;border-left:4px solid var(--gold);background:var(--soft);border-radius:0 10px 10px 0;font-size:15px}
+.tx p{margin:2px 0}.tx .s{font-weight:700;color:var(--mut);font-size:13px;margin-right:6px}
+.doc{font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.6;white-space:pre-line;background:var(--soft);border-radius:12px;padding:18px 20px;margin-bottom:14px;max-width:70ch}
+.doc .hd{font-family:"Fira Sans",sans-serif;font-size:14px;color:var(--mut);white-space:normal;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
+.sms{max-width:420px;background:#2f7cf6;color:#fff;border-radius:18px 18px 4px 18px;font-family:"Fira Sans",sans-serif}
+.stmt{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.ads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ad{border:2px solid var(--line);border-radius:12px;overflow:hidden;background:none;text-align:left;padding:0;display:flex;flex-direction:column}
+.ad .url{background:var(--soft);font-size:13px;color:var(--mut);padding:6px 12px;display:flex;gap:8px;align-items:center}
+.ad .url b{border:2px solid currentColor;border-radius:5px;width:22px;height:22px;display:inline-grid;place-items:center;font-size:12px;color:var(--ink)}
+.ad .bd{padding:12px 14px;white-space:pre-line}
+.ad .bd strong{display:block;font-size:18px;margin-bottom:4px}
+.ad[aria-pressed=true]{border-color:var(--ink)}.ad[aria-pressed=true] .url b{background:var(--gold);border-color:var(--gold);color:#141414}
+.ad.right{border-color:var(--ok)}.ad.wrong{border-color:var(--bad)}
+.sign{border:3px solid var(--ink);border-radius:6px;padding:16px;text-align:center;font-weight:700;white-space:pre-line;max-width:380px;margin:6px 0 12px;background:var(--paper);box-shadow:4px 4px 0 var(--line)}
+.where{font-size:14px;color:var(--mut)}
+.form{border:2px solid var(--ink);border-radius:10px;overflow:hidden;max-width:640px}
+.form h4{margin:0;background:var(--ink);color:var(--bg);padding:10px 14px;font-size:16px}
+.frow{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);border-top:1px solid var(--line);align-items:center}
+.frow label{padding:10px 14px;font-size:15px;color:var(--mut)}
+.frow .v{padding:6px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.frow .given{font-family:"Source Serif 4",serif;font-size:17px}
+.fnum{font-size:12px;font-weight:800;background:var(--gold);color:#141414;border-radius:4px;padding:1px 6px}
+input[type=text],textarea,select{border:2px solid var(--line);border-radius:8px;padding:9px 11px;font-size:16px;background:var(--paper);width:100%}
+.frow input[type=text]{flex:1;min-width:120px}
+.chk{display:flex;gap:6px;flex-wrap:wrap}
+.chk label{display:flex;gap:6px;align-items:center;border:2px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--ink);cursor:pointer;min-height:40px}
+.chk input{width:18px;height:18px;accent-color:var(--red)}
+.mark{font-weight:700;font-size:14px}.mark.ok{color:var(--ok)}.mark.no{color:var(--bad)}
+textarea{min-height:220px;font-family:"Source Serif 4",serif;font-size:17px;line-height:1.6}
+ul.pts{margin:8px 0 14px;padding-left:20px}ul.pts li{margin:3px 0}
+.wc{font-size:14px;color:var(--mut);margin-top:6px;display:flex;gap:16px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:12px 20px;min-height:46px;font-weight:700;background:var(--ink);color:var(--bg)}
+.btn.red{background:var(--red);color:#fff}.btn.ghost{background:none;border:2px solid var(--line);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0 24px}
+.score div{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--paper)}
+.score b{display:block;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
+.score span{color:var(--mut);font-size:14px}
+.total{display:flex;flex-wrap:wrap;gap:24px;align-items:center;border-radius:16px;padding:22px;background:var(--soft);margin-bottom:10px}
+.total .big{font-size:clamp(48px,9vw,76px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.meter{height:14px;border-radius:7px;background:var(--line);position:relative;flex:1;min-width:200px}
+.meter i{position:absolute;inset:0 auto 0 0;border-radius:7px;background:var(--red)}
+.meter em{position:absolute;left:60%;top:-6px;bottom:-6px;border-left:2px dashed var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+summary{cursor:pointer;padding:6px 0;font-weight:500}
+.card{border:2px solid var(--ink);border-radius:12px;padding:14px;background:var(--paper);text-align:center;min-height:132px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.card .th{font-size:12px;color:var(--mut);text-transform:none}
+.card .w{font-size:22px;font-weight:800}
+.card .ic{font-size:46px;line-height:1}
+.card[aria-pressed=true]{background:var(--gold);color:#141414;border-color:var(--gold)}
+.card[aria-pressed=true] .th{color:#141414}
+.stage{border:2px dashed var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips span{border:1px solid var(--line);border-radius:20px;padding:6px 14px;background:var(--soft)}
+.rec{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.rec .dot{width:12px;height:12px;border-radius:50%;background:var(--red);animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.rec .dot{animation:none}}
+.note{font-size:14px;color:var(--mut)}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:8px}
+.ex{border:2px solid var(--line);border-radius:16px;padding:18px;background:var(--paper);text-align:left;display:flex;flex-direction:column;gap:8px;min-height:180px}
+.ex:hover{border-color:var(--ink)}
+.ex .t{font-size:24px;font-weight:800}
+.ex .st{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:auto}
+.ex .st i{height:6px;border-radius:3px;background:var(--line)}.ex .st i.d{background:var(--red)}
+.ex .sc{font-size:14px;color:var(--mut)}
+table.over{border-collapse:collapse;width:100%;max-width:720px;margin:10px 0 24px}
+.over th,.over td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+.over td:last-child,.over th:last-child{text-align:right}
+.seg{display:inline-flex;border:2px solid rgba(255,255,255,.4);border-radius:10px;overflow:hidden}
+.seg button{background:none;border:0;color:#fff;padding:8px 14px;min-height:40px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--redbg);font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;padding:16px;z-index:9}
+.modal.on{display:grid}
+.modal .box{background:var(--paper);border-radius:14px;padding:22px;max-width:440px}
+@media(max-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.ads{grid-template-columns:minmax(0,1fr)}.frow{grid-template-columns:minmax(0,1fr)}.frow label{padding-bottom:0}h2{font-size:24px}}
+</style>
+</head>
+<body>
+<header class="cover"><div class="in">
+ <div class="crumb" id="crumb"></div>
+ <h1 id="ttl">Deutsch A1 – Prüfungstraining</h1>
+ <p id="sub">Vier vollständige Modelltests im Format „Start Deutsch 1“: Hören, Lesen, Schreiben und Sprechen – mit Audio, Auswertung und Musterlösungen.</p>
+ <div class="tabs" id="tabs" role="tablist"></div>
+</div></header>
+<main class="wrap" id="main"><p>Wird geladen …</p></main>
+<div class="modal" id="modal"><div class="box"><p id="mtext"></p><div class="row"><button class="btn red" id="myes">Ja</button><button class="btn ghost" id="mno">Abbrechen</button></div></div></div>
+<script src="data.js"></script>
+<script>
+{
+const D = window.A1_DATA;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L = 'abc';
+const SECT = [['hoeren','Hören',20],['lesen','Lesen',25],['schreiben','Schreiben',20],['sprechen','Sprechen',15],['ergebnis','Ergebnis',0]];
+const SPK = {N:'Sprecher',N2:'Durchsage'};
+const spkName = s => SPK[s] || (s[0]==='F' ? 'Frau' : 'Mann');
+
+// ---------- state ----------
+const KEY = 'a1-exams-v1';
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { store = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} };
+const st = id => (store[id] ||= {a:{}, done:{}, self:{}, txt:{}, mode:'exam', plays:{}, t:{}});
+let cur = null, sect = 'hoeren';
+
+// ---------- audio ----------
+const audio = new Audio(); audio.preload = 'none';
+let playingBtn = null, tick = null;
+function stopAudio(){ audio.pause(); if (playingBtn) setIcon(playingBtn, false); playingBtn = null; clearInterval(tick); }
+const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+function setIcon(b, on){ b.innerHTML = on ? ICON_PAUSE : ICON_PLAY; b.setAttribute('aria-label', on ? 'Pause' : 'Abspielen'); }
+function player(src, key, limit){
+  const s = st(cur.id), used = s.plays[key] || 0, exam = s.mode === 'exam' && limit;
+  const left = exam ? Math.max(0, limit - used) : null;
+  return `<div class="player"><button class="play" data-src="${esc(src)}" data-key="${esc(key)}" data-limit="${limit||0}" ${exam && left===0 ? 'disabled' : ''} aria-label="Abspielen">${ICON_PLAY}</button>
+   <div class="track"><i></i></div><span class="plays">${exam ? (left ? 'einmal abspielbar' : 'bereits gehört') : (limit ? 'Übungsmodus' : 'Anleitung')}</span></div>`;
+}
+function onPlay(b){
+  if (playingBtn === b) { if (audio.paused) { audio.play().catch(()=>{}); setIcon(b,true);} else { audio.pause(); setIcon(b,false);} return; }
+  stopAudio();
+  const s = st(cur.id), key = b.dataset.key, lim = +b.dataset.limit;
+  if (s.mode === 'exam' && lim && (s.plays[key]||0) >= lim) return;
+  audio.src = b.dataset.src; audio.currentTime = 0;
+  audio.play().then(() => {
+    if (lim) { s.plays[key] = (s.plays[key]||0) + 1; save(); }
+    const lab = b.parentNode.querySelector('.plays'); if (lab && s.mode==='exam' && lim) lab.textContent = 'läuft …';
+  }).catch(() => { const lab = b.parentNode.querySelector('.plays'); if (lab) lab.textContent = 'Audio blockiert – bitte erneut tippen'; });
+  playingBtn = b; setIcon(b, true);
+  const bar = b.parentNode.querySelector('.track i');
+  tick = setInterval(() => { if (bar && audio.duration) bar.style.width = (100*audio.currentTime/audio.duration)+'%'; }, 200);
+}
+audio.addEventListener('ended', () => {
+  const b = playingBtn; if (!b) return;
+  const s = st(cur.id); setIcon(b,false); clearInterval(tick);
+  const bar = b.parentNode.querySelector('.track i'); if (bar) bar.style.width = '100%';
+  if (s.mode === 'exam' && +b.dataset.limit) { b.disabled = true; const lab = b.parentNode.querySelector('.plays'); if (lab) lab.textContent = 'bereits gehört'; }
+  playingBtn = null;
+});
+const mini = (src, label) => `<button class="btn ghost mini" data-mini="${esc(src)}">▶ ${esc(label)}</button>`;
+
+// ---------- answers & scoring ----------
+function keyList(ex){
+  const H = ex.hoeren, R = ex.lesen, k = {hoeren:[], lesen:[]};
+  H.teil1.forEach((it,i)=>k.hoeren.push({id:`h1-${i}`, ans:it.answer}));
+  H.teil2.forEach((it,i)=>k.hoeren.push({id:`h2-${i}`, ans:it.answer}));
+  H.teil3.forEach((it,i)=>k.hoeren.push({id:`h3-${i}`, ans:it.answer}));
+  let n=0; R.teil1.forEach(t=>t.items.forEach(x=>k.lesen.push({id:`l1-${n++}`, ans:x.a})));
+  R.teil2.forEach((it,i)=>k.lesen.push({id:`l2-${i}`, ans:it.answer}));
+  R.teil3.forEach((it,i)=>k.lesen.push({id:`l3-${i}`, ans:it.a}));
+  return k;
+}
+const norm = v => String(v||'').toLowerCase().replace(/\s+/g,' ').replace(/str\./g,'straße').replace(/\s*([,.+/-])\s*/g,'$1 ').replace(/\s+/g,' ').trim().replace(/[ .]+$/,'');
+function formFields(ex){ return ex.schreiben.teil1.fields.filter(f=>!f.given); }
+function formOk(ex, s, i){
+  const f = formFields(ex)[i], v = s.a[`s1-${i}`];
+  if (f.choice) return v === f.answer;
+  return f.accept.map(norm).includes(norm(v));
+}
+function scores(ex){
+  const s = st(ex.id), k = keyList(ex), r = {};
+  r.hoeren = k.hoeren.filter(x=>s.a[x.id]===x.ans).length;
+  r.lesen = k.lesen.filter(x=>s.a[x.id]===x.ans).length;
+  const f = formFields(ex).filter((_,i)=>formOk(ex,s,i)).length;
+  const w = (s.self.w1||0)+(s.self.w2||0)+(s.self.w3||0)+(s.self.wf||0);
+  r.schreiben = f + w; r.sf = f; r.sw = w;
+  r.sprechen = (s.self.p1||0)+(s.self.p2||0)+(s.self.p3||0);
+  const sc = x => Math.round(x*25/15*10)/10;
+  r.pts = {hoeren:sc(r.hoeren), lesen:sc(r.lesen), schreiben:sc(r.schreiben), sprechen:sc(r.sprechen)};
+  r.total = Math.round(Object.values(r.pts).reduce((a,b)=>a+b,0));
+  return r;
+}
+const grade = t => t>=90?'sehr gut':t>=80?'gut':t>=70?'befriedigend':t>=60?'ausreichend':'nicht bestanden';
+
+// ---------- building blocks ----------
+function mc(id, q, opts, n, done){
+  const s = st(cur.id), v = s.a[id], k = keyAns(id);
+  return `<div class="qrow"><span class="num">${n}</span><span class="q">${esc(q)}</span></div><div class="opts">` +
+    opts.map((o,i)=>`<button class="opt ${done ? (i===k?'right':(v===i?'wrong':'')) : ''}" data-id="${id}" data-v="${i}" aria-pressed="${v===i}" ${done?'disabled':''}><b>${L[i]}</b><span>${esc(o)}</span></button>`).join('') + '</div>';
+}
+function rf(id, done){
+  const s = st(cur.id), v = s.a[id], k = keyAns(id);
+  return `<div class="rf">` + [[true,'Richtig'],[false,'Falsch']].map(([b,t])=>
+    `<button class="opt ${done ? (b===k?'right':(v===b?'wrong':'')) : ''}" data-id="${id}" data-v="${b}" aria-pressed="${v===b}" ${done?'disabled':''}>${t}</button>`).join('') + '</div>';
+}
+let KEYMAP = {};
+const keyAns = id => KEYMAP[id];
+const transcript = (lines) => `<div class="tx">${lines.map(l=>`<p><span class="s">${esc(spkName(l.spk))}:</span>${esc(l.text)}</p>`).join('')}</div>`;
+const submitBar = (sec, done) => done
+  ? `<div class="row"><span class="mark ok">✓ Abgegeben.</span><button class="btn ghost" data-reset="${sec}">Teil neu beginnen</button></div>`
+  : `<button class="btn red" data-submit="${sec}">${sec==='sprechen'?'Bewertung speichern':'Abgeben und auswerten'}</button>`;
+
+// ---------- sections ----------
+function renderHoeren(ex){
+  const s = st(ex.id), done = !!s.done.hoeren, H = ex.hoeren; let n = 0;
+  const intro = (k,t,txt) => `<h2>Teil ${t}</h2><p class="instr">${txt}</p>${player(D.intros[k], 'intro-'+k, 0)}`;
+  let h = `<p class="instr">Ca. 20 Minuten · 15 Aufgaben. Teil 1 und 3: Sie hören jeden Text zweimal (die Wiederholung ist in der Aufnahme). Teil 2: Sie hören jeden Text einmal. ${s.mode==='exam'?'<b>Prüfungsmodus:</b> Jede Aufnahme können Sie nur einmal abspielen.':'<b>Übungsmodus:</b> Sie können die Aufnahmen beliebig oft hören.'}</p>`;
+  h += intro('h1',1,'Sie hören sechs kurze Gespräche. Kreuzen Sie an: a, b oder c.');
+  H.teil1.forEach((it,i)=>{ n++; h += `<div class="task">${player(it.audio,`h1-${i}`,1)}${mc(`h1-${i}`,it.q,it.options,n,done)}${done?transcript(it.transcript):''}</div>`; });
+  h += intro('h2',2,'Sie hören vier Durchsagen. Kreuzen Sie an: Richtig oder Falsch.');
+  H.teil2.forEach((it,i)=>{ n++; h += `<div class="task">${player(it.audio,`h2-${i}`,1)}<div class="qrow"><span class="num">${n}</span><span class="q"><span class="where">${esc(it.place)}:</span> ${esc(it.statement)}</span></div>${rf(`h2-${i}`,done)}${done?transcript(it.transcript):''}</div>`; });
+  h += intro('h3',3,'Sie hören fünf Ansagen am Telefon. Kreuzen Sie an: a, b oder c.');
+  H.teil3.forEach((it,i)=>{ n++; h += `<div class="task">${player(it.audio,`h3-${i}`,1)}${mc(`h3-${i}`,it.q,it.options,n,done)}${done?transcript(it.transcript):''}</div>`; });
+  return h + submitBar('hoeren', done);
+}
+function renderLesen(ex){
+  const s = st(ex.id), done = !!s.done.lesen, R = ex.lesen; let n = 0, k = 0;
+  let h = `<p class="instr">25 Minuten · 15 Aufgaben.</p><h2>Teil 1</h2><p class="instr">Lesen Sie die zwei Texte und die Aufgaben 1–5. Kreuzen Sie an: Richtig oder Falsch.</p>`;
+  R.teil1.forEach(t=>{
+    const head = t.from ? `<div class="hd">Von: ${esc(t.from)} · An: ${esc(t.to)}<br>Betreff: ${esc(t.subject)}</div>` : `<div class="hd">${esc(t.type)}</div>`;
+    h += `<div class="task"><div class="doc ${t.type==='SMS'?'sms':''}">${t.type==='SMS'?'':head}${esc(t.text)}</div>` +
+      t.items.map(x=>{ n++; const id=`l1-${k++}`; return `<div class="stmt"><div class="qrow" style="margin:0"><span class="num">${n}</span><span class="q">${esc(x.s)}</span></div>${rf(id,done)}</div>`; }).join('') + '</div>';
+  });
+  h += `<h2>Teil 2</h2><p class="instr">Lesen Sie die Texte und die Aufgaben 6–10. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.</p>`;
+  R.teil2.forEach((it,i)=>{ n++; const id=`l2-${i}`, v=s.a[id];
+    h += `<div class="task"><div class="qrow"><span class="num">${n}</span><span class="q">${esc(it.q)}</span></div><div class="ads">` +
+      ['a','b'].map(x=>`<button class="ad ${done?(x===it.answer?'right':(v===x?'wrong':'')):''}" data-id="${id}" data-v="${x}" aria-pressed="${v===x}" ${done?'disabled':''}><div class="url"><b>${x}</b>${esc(it[x].site)}</div><div class="bd"><strong>${esc(it[x].title)}</strong>${esc(it[x].text)}</div></button>`).join('') + '</div></div>';
+  });
+  h += `<h2>Teil 3</h2><p class="instr">Lesen Sie die Texte und die Aufgaben 11–15. Kreuzen Sie an: Richtig oder Falsch.</p>`;
+  R.teil3.forEach((it,i)=>{ n++;
+    h += `<div class="task"><div class="where">${esc(it.where)}</div><div class="sign">${esc(it.sign)}</div><div class="stmt"><div class="qrow" style="margin:0"><span class="num">${n}</span><span class="q">${esc(it.s)}</span></div>${rf(`l3-${i}`,done)}</div></div>`;
+  });
+  return h + submitBar('lesen', done);
+}
+function wordCount(t){ return (t.trim().match(/[A-Za-zÄÖÜäöüß0-9]+/g)||[]).length; }
+function writingHints(t, formal){
+  const a = formal ? /^(sehr geehrte|liebe|lieber|hallo|guten tag)/im : /^(liebe|lieber|hallo|hi|guten tag)/im;
+  const g = /(grüße|gruß|tschüs|bis bald|bis dann|herzlich)/i;
+  return {wc:wordCount(t), anrede:a.test(t.trim()), gruss:g.test(t)};
+}
+function renderSchreiben(ex){
+  const s = st(ex.id), done = !!s.done.schreiben, T1 = ex.schreiben.teil1, T2 = ex.schreiben.teil2;
+  let h = `<p class="instr">20 Minuten · 2 Teile.</p><h2>Teil 1</h2><p class="instr">${esc(T1.situation)}</p><div class="doc">${esc(T1.text)}</div>`;
+  let fi = 0;
+  h += `<div class="form"><h4>${esc(T1.form_title)}</h4>` + T1.fields.map(f=>{
+    if (f.given) return `<div class="frow"><label>${esc(f.label)}</label><div class="v given">${esc(f.given)}</div></div>`;
+    const i = fi++, id=`s1-${i}`, v = s.a[id] ?? '', ok = done && formOk(ex,s,i);
+    const mk = done ? `<span class="mark ${ok?'ok':'no'}">${ok?'✓':'✗ '+esc(f.choice?f.answer:f.accept[0].replace(/^./,c=>c.toUpperCase()))}</span>` : '';
+    const ctl = f.choice
+      ? `<div class="chk">${f.choice.map(c=>`<label><input type="radio" name="${id}" data-id="${id}" value="${esc(c)}" ${v===c?'checked':''} ${done?'disabled':''}>${esc(c)}</label>`).join('')}</div>`
+      : `<input type="text" data-id="${id}" value="${esc(v)}" ${done?'disabled':''} autocomplete="off" aria-label="${esc(f.label)}">`;
+    return `<div class="frow"><label><span class="fnum">${i+1}</span> ${esc(f.label)}</label><div class="v">${ctl}${mk}</div></div>`;
+  }).join('') + '</div>';
+  const txt = s.txt.w || '', hi = writingHints(txt, T2.formal);
+  h += `<h2>Teil 2</h2><p class="instr">${esc(T2.task)} Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie nicht Anrede und Gruß.</p>
+   <ul class="pts">${T2.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+   <textarea id="wtext" ${done?'readonly':''} aria-label="Ihr Text" placeholder="${T2.formal?'Sehr geehrte …':'Liebe/Lieber …'}">${esc(txt)}</textarea>
+   <div class="wc" id="wc">${hintHtml(hi)}</div>`;
+  if (done) {
+    const sel = (k,opts) => `<select data-self="${k}">${opts.map(([v,t])=>`<option value="${v}" ${(s.self[k]??-1)==v?'selected':''}>${t}</option>`).join('')}</select>`;
+    const p3 = [[0,'0 – fehlt / unverständlich'],[1.5,'1,5 – teilweise'],[3,'3 – vollständig, verständlich']];
+    h += `<div class="task" style="margin-top:16px"><h3>Musterlösung</h3><div class="doc">${esc(T2.model)}</div>
+     <h3>Selbstbewertung (wie in der Prüfung, max. 10 Punkte)</h3><p class="note">Bewerten Sie ehrlich – oder lassen Sie Ihre Lehrkraft bewerten.</p>
+     ${T2.points.map((p,i)=>`<div class="stmt"><span>${esc(p)}</span>${sel('w'+(i+1),p3)}</div>`).join('')}
+     <div class="stmt"><span>Anrede, Gruß, passende Form (du/Sie)</span>${sel('wf',[[0,'0'],[0.5,'0,5'],[1,'1 – passt']])}</div></div>`;
+  }
+  return h + submitBar('schreiben', done);
+}
+const hintHtml = hi => `<span>${hi.wc} Wörter</span><span class="mark ${hi.anrede?'ok':'no'}">${hi.anrede?'✓':'○'} Anrede</span><span class="mark ${hi.gruss?'ok':'no'}">${hi.gruss?'✓':'○'} Gruß</span>`;
+
+function renderSprechen(ex){
+  const s = st(ex.id), S = ex.sprechen, done = !!s.done.sprechen;
+  const sel = (k,max) => `<select data-self="${k}">${Array.from({length:max*2+1},(_,i)=>i/2).map(v=>`<option value="${v}" ${(s.self[k]??-1)==v?'selected':''}>${String(v).replace('.',',')} / ${max}</option>`).join('')}</select>`;
+  let h = `<p class="instr">Ca. 15 Minuten · 3 Teile. In der Prüfung sprechen Sie in einer Gruppe. Hier übernimmt die Aufnahme die Rolle von Prüfer und Partner. Nehmen Sie sich auf (oder sprechen Sie laut) und vergleichen Sie dann mit der Musterantwort.</p>`;
+  h += `<h2>Teil 1 – Sich vorstellen</h2>${player(D.intros.s1,'intro-s1',0)}
+   <div class="chips">${['Name?','Alter?','Land?','Wohnort?','Sprachen?','Beruf?','Hobby?'].map(c=>`<span>${c}</span>`).join('')}</div>
+   <div class="task"><p><b>Danach fragt der Prüfer:</b></p><div class="row">${mini(S.teil1.followup_audio,'Frage hören')}</div>${recorder('s1')}
+   <details><summary>Musterantwort</summary><div class="doc" style="margin-top:10px">${esc(S.teil1.model)}\n\n– ${esc(S.teil1.followup.q)}\n– ${esc(S.teil1.followup.model)}</div>${mini(S.teil1.model_audio,'Musterantwort hören')}</details>
+   <div class="stmt"><span>Selbstbewertung Teil 1</span>${sel('p1',3)}</div></div>`;
+  h += `<h2>Teil 2 – Um Informationen bitten und Informationen geben</h2>${player(D.intros.s2,'intro-s2',0)}
+   <p class="instr">Thema: <b>${esc(S.teil2.theme)}</b>. Wählen Sie eine Karte und stellen Sie mit dem Wort eine Frage. Dann hören Sie die Frage Ihres Partners und antworten.</p>
+   <div class="cards">${S.teil2.cards.map((c,i)=>`<button class="card" data-card="2-${i}" aria-pressed="false"><span class="th">Thema: ${esc(S.teil2.theme)}</span><span class="w">${esc(c.word)}</span></button>`).join('')}</div>
+   <div class="stage" id="stage2"><p class="note">Tippen Sie auf eine Karte.</p></div>
+   <div class="stmt"><span>Selbstbewertung Teil 2</span>${sel('p2',6)}</div>`;
+  h += `<h2>Teil 3 – Bitten formulieren und darauf reagieren</h2>${player(D.intros.s3,'intro-s3',0)}
+   <p class="instr">Wählen Sie eine Bildkarte und formulieren Sie eine Bitte. Dann reagieren Sie auf die Bitte Ihres Partners.</p>
+   <div class="cards">${S.teil3.cards.map((c,i)=>`<button class="card" data-card="3-${i}" aria-pressed="false"><span class="ic" aria-hidden="true">${c.icon}</span><span class="th">${esc(c.label)}</span></button>`).join('')}</div>
+   <div class="stage" id="stage3"><p class="note">Tippen Sie auf eine Karte.</p></div>
+   <div class="stmt"><span>Selbstbewertung Teil 3</span>${sel('p3',6)}</div>`;
+  return h + submitBar('sprechen', done);
+}
+function cardStage(t, i){
+  const S = cur.sprechen, c = t==='2' ? S.teil2.cards[i] : S.teil3.cards[i];
+  const other = t==='2' ? S.teil2.cards[(i+3)%6] : S.teil3.cards[(i+3)%6];
+  if (t==='2') return `<h3>1. Sie fragen – Wort: „${esc(c.word)}“</h3>${recorder('s2q'+i)}
+     <details><summary>Musterfrage und Antwort</summary><p>– ${esc(c.q)}<br>– ${esc(c.a)}</p><div class="row">${mini(c.q_audio,'Frage')}${mini(c.a_audio,'Antwort')}</div></details>
+     <h3 style="margin-top:16px">2. Ihr Partner fragt Sie</h3><div class="row">${mini(other.q_audio,'Frage hören')}</div>${recorder('s2a'+i)}
+     <details><summary>Musterantwort</summary><p>– ${esc(other.q)}<br>– ${esc(other.a)}</p>${mini(other.a_audio,'Antwort hören')}</details>`;
+  return `<h3>1. Ihre Bitte – Karte: ${c.icon} ${esc(c.label)}</h3>${recorder('s3q'+i)}
+     <details><summary>Musterbitte und Reaktion</summary><p>– ${esc(c.req)}<br>– ${esc(c.resp)}</p><div class="row">${mini(c.req_audio,'Bitte')}${mini(c.resp_audio,'Reaktion')}</div></details>
+     <h3 style="margin-top:16px">2. Ihr Partner bittet Sie (${other.icon} ${esc(other.label)})</h3><div class="row">${mini(other.req_audio,'Bitte hören')}</div>${recorder('s3a'+i)}
+     <details><summary>Musterreaktion</summary><p>– ${esc(other.req)}<br>– ${esc(other.resp)}</p>${mini(other.resp_audio,'Reaktion hören')}</details>`;
+}
+const recorder = k => `<div class="rec" data-rec="${k}"><button class="btn ghost" data-recbtn="${k}">● Aufnehmen</button><span class="note"></span></div>`;
+let mr = null, chunks = [];
+async function toggleRec(box){
+  const note = box.querySelector('.note'), b = box.querySelector('[data-recbtn]');
+  if (mr && mr.state === 'recording') { mr.stop(); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    mr = new MediaRecorder(stream); chunks = [];
+    mr.ondataavailable = e => chunks.push(e.data);
+    mr.onstop = () => { stream.getTracks().forEach(t=>t.stop()); const url = URL.createObjectURL(new Blob(chunks,{type:mr.mimeType}));
+      b.textContent = '● Neu aufnehmen'; note.innerHTML = `<audio controls src="${url}"></audio>`; };
+    mr.start(); b.textContent = '■ Stopp'; note.innerHTML = '<span class="dot"></span> Aufnahme läuft …';
+  } catch(e) { note.textContent = 'Mikrofon hier nicht verfügbar – sprechen Sie laut oder nehmen Sie sich mit dem Handy auf.'; }
+}
+
+function renderErgebnis(ex){
+  const s = st(ex.id), r = scores(ex), k = keyList(ex);
+  const row = (id,lab,raw,max,done) => `<div><span>${lab}</span><b>${r.pts[id].toString().replace('.',',')}</b><span>von 25 Punkten · ${raw}/${max} ${done?'':'· <i>noch nicht abgegeben</i>'}</span></div>`;
+  const all = ['hoeren','lesen','schreiben','sprechen'].every(x=>s.done[x]);
+  let h = `<h2>Ihr Ergebnis</h2><div class="total"><div><div class="big">${r.total}</div><div>von 100 Punkten</div></div>
+    <div style="flex:1;min-width:220px"><b style="font-size:22px">${all ? (r.total>=60?'Bestanden – '+grade(r.total):'Nicht bestanden') : 'Vorläufig – noch nicht alle Teile abgegeben'}</b>
+    <div class="meter" style="margin-top:12px" role="img" aria-label="${r.total} von 100, Bestehensgrenze 60"><i style="width:${Math.min(100,r.total)}%"></i><em></em></div>
+    <p class="note">Bestanden ab 60 Punkten. Schreiben Teil 2 und Sprechen bewerten Sie selbst.</p></div></div>
+    <div class="score">${row('hoeren','Hören',r.hoeren,15,s.done.hoeren)}${row('lesen','Lesen',r.lesen,15,s.done.lesen)}${row('schreiben','Schreiben',r.schreiben,15,s.done.schreiben)}${row('sprechen','Sprechen',r.sprechen,15,s.done.sprechen)}</div>`;
+  const lab = v => v===true?'richtig':v===false?'falsch':typeof v==='number'?L[v]:v==null?'–':v;
+  const tab = (sec,title) => `<h3>${title}: Lösungen</h3><table class="over"><thead><tr><th>Nr.</th><th>Ihre Antwort</th><th>Lösung</th></tr></thead><tbody>` +
+    k[sec].map((x,i)=>`<tr><td>${i+1}</td><td>${esc(lab(s.a[x.id]))} ${s.done[sec]?(s.a[x.id]===x.ans?'<span class="mark ok">✓</span>':'<span class="mark no">✗</span>'):''}</td><td>${s.done[sec]?esc(lab(x.ans)):'nach Abgabe'}</td></tr>`).join('') + '</tbody></table>';
+  h += tab('hoeren','Hören') + tab('lesen','Lesen');
+  h += `<p class="note">Notenskala: 90–100 sehr gut · 80–89 gut · 70–79 befriedigend · 60–69 ausreichend · 0–59 nicht bestanden.</p>
+   <button class="btn ghost" data-resetall="1">Ganzen Test neu beginnen</button>`;
+  return h;
+}
+
+// ---------- timer ----------
+let tmr = null;
+function timerHtml(){
+  const sec = SECT.find(x=>x[0]===sect); if (!sec[2]) return '';
+  return `<span>Zeit für ${sec[1]}: <span class="timer" id="clock">${sec[2]}:00</span></span>`;
+}
+function runTimer(){
+  clearInterval(tmr); const sec = SECT.find(x=>x[0]===sect), s = st(cur.id);
+  if (!sec[2] || s.done[sect]) { const c=$('#clock'); if(c) c.textContent='–'; return; }
+  s.t[sect] ||= Date.now(); save();
+  const upd = () => { const c = $('#clock'); if (!c) return clearInterval(tmr);
+    const left = Math.round(sec[2]*60 - (Date.now()-s.t[sect])/1000), m = Math.floor(Math.abs(left)/60), x = Math.abs(left)%60;
+    c.textContent = (left<0?'+':'') + m + ':' + String(x).padStart(2,'0'); c.classList.toggle('low', left < 120); };
+  upd(); tmr = setInterval(upd, 1000);
+}
+
+// ---------- views ----------
+function renderHome(){
+  cur = null; stopAudio(); clearInterval(tmr); history.replaceState(null,'',location.pathname+location.search);
+  $('#crumb').innerHTML = ''; $('#tabs').innerHTML = '';
+  $('#ttl').textContent = 'Deutsch A1 – Prüfungstraining';
+  $('#sub').textContent = 'Vier vollständige Modelltests im Format „Start Deutsch 1“: Hören, Lesen, Schreiben und Sprechen – mit Audio, Auswertung und Musterlösungen.';
+  $('#main').innerHTML = `<div class="home">${D.exams.map(ex=>{ const s=st(ex.id), r=scores(ex), n=['hoeren','lesen','schreiben','sprechen'].filter(x=>s.done[x]).length;
+    return `<button class="ex" data-open="${ex.id}"><span class="t">${esc(ex.title)}</span><span>Hören · Lesen · Schreiben · Sprechen</span>
+     <span class="sc">${n ? `${n} von 4 Teilen abgegeben · ${r.total} Punkte` : 'Noch nicht begonnen'}</span>
+     <span class="st">${['hoeren','lesen','schreiben','sprechen'].map(x=>`<i class="${s.done[x]?'d':''}"></i>`).join('')}</span></button>`; }).join('')}</div>
+   <h2>So funktioniert es</h2>
+   <table class="over"><thead><tr><th>Teil</th><th>Aufgaben</th><th>Zeit</th></tr></thead><tbody>
+    <tr><td>Hören</td><td>3 Teile, 15 Aufgaben (Gespräche, Durchsagen, Telefonansagen)</td><td>ca. 20 Min.</td></tr>
+    <tr><td>Lesen</td><td>3 Teile, 15 Aufgaben (E-Mails, Anzeigen, Schilder)</td><td>25 Min.</td></tr>
+    <tr><td>Schreiben</td><td>Formular ausfüllen + kurze Nachricht (ca. 30 Wörter)</td><td>20 Min.</td></tr>
+    <tr><td>Sprechen</td><td>Sich vorstellen, Fragen stellen und beantworten, Bitten formulieren</td><td>ca. 15 Min.</td></tr></tbody></table>
+   <p class="instr">Jeder Teil zählt 25 Punkte, zusammen 100. Bestanden ab 60 Punkten. <b>Prüfungsmodus:</b> jede Aufnahme nur einmal, Lösungen erst nach der Abgabe. <b>Übungsmodus:</b> Aufnahmen beliebig oft. Ihre Antworten bleiben in diesem Browser gespeichert. Alle Texte und Aufnahmen sind eigens für dieses Training erstellt.</p>`;
+}
+function renderExam(){
+  stopAudio(); const ex = cur, s = st(ex.id);
+  KEYMAP = {}; const k = keyList(ex); [...k.hoeren, ...k.lesen].forEach(x=>KEYMAP[x.id]=x.ans);
+  $('#ttl').textContent = ex.title;
+  $('#sub').textContent = 'Übungsprüfung A1 im Format „Start Deutsch 1“';
+  $('#crumb').innerHTML = `<button data-home="1">← Alle Tests</button><span class="seg" role="group" aria-label="Modus"><button data-mode="exam" aria-pressed="${s.mode==='exam'}">Prüfungsmodus</button><button data-mode="practice" aria-pressed="${s.mode==='practice'}">Übungsmodus</button></span>`;
+  const r = scores(ex);
+  $('#tabs').innerHTML = SECT.map(([id,t])=>`<button role="tab" data-sect="${id}" aria-selected="${id===sect}">${t}${s.done[id]&&r.pts[id]!=null?`<span class="pts">${String(r.pts[id]).replace('.',',')}</span>`:''}</button>`).join('');
+  const body = {hoeren:renderHoeren, lesen:renderLesen, schreiben:renderSchreiben, sprechen:renderSprechen, ergebnis:renderErgebnis}[sect](ex);
+  const tm = timerHtml();
+  $('#main').innerHTML = (tm ? `<div class="bar">${tm}<span class="note">Die Zeit ist eine Orientierung – Sie können weiterarbeiten.</span></div>` : '') + body;
+  runTimer();
+  history.replaceState(null,'','#test-'+ex.id+'-'+sect);
+}
+function open(id, sc){ cur = D.exams.find(e=>e.id==id); sect = sc || 'hoeren'; renderExam(); window.scrollTo(0,0); }
+
+function ask(text){ return new Promise(res=>{ $('#mtext').textContent=text; $('#modal').classList.add('on');
+  const done = v => { $('#modal').classList.remove('on'); $('#myes').onclick=$('#mno').onclick=null; res(v); };
+  $('#myes').onclick=()=>done(true); $('#mno').onclick=()=>done(false); }); }
+
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.open) return open(t.dataset.open);
+  if (t.dataset.home) return renderHome();
+  if (t.classList.contains('play')) return onPlay(t);
+  if (t.dataset.mini) { stopAudio(); audio.src = t.dataset.mini; audio.play().catch(()=>{}); return; }
+  if (t.dataset.sect) { sect = t.dataset.sect; renderExam(); return; }
+  if (t.dataset.mode) { st(cur.id).mode = t.dataset.mode; save(); renderExam(); return; }
+  if (t.dataset.recbtn) return toggleRec(t.closest('.rec'));
+  if (t.dataset.card) { document.querySelectorAll('.card').forEach(c=>{ if (c.dataset.card[0]===t.dataset.card[0]) c.setAttribute('aria-pressed', c===t); });
+    const [tt, i] = t.dataset.card.split('-'); $('#stage'+tt).innerHTML = cardStage(tt, +i); return; }
+  if (t.dataset.id && !t.disabled) { const s = st(cur.id), raw = t.dataset.v;
+    s.a[t.dataset.id] = raw==='true'?true:raw==='false'?false:/^\d$/.test(raw)?+raw:raw; save();
+    t.parentNode.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-pressed', b===t)); return; }
+  if (t.dataset.submit) { const sec = t.dataset.submit, s = st(cur.id);
+    if (sec==='hoeren' || sec==='lesen') { const miss = keyList(cur)[sec].filter(x=>s.a[x.id]===undefined).length;
+      if (miss && !(await ask(`Sie haben ${miss} Aufgabe(n) nicht beantwortet. Trotzdem abgeben?`))) return; }
+    if (sec==='schreiben' && wordCount(s.txt.w||'') < 10 && !(await ask('Ihr Text in Teil 2 ist sehr kurz. Trotzdem abgeben?'))) return;
+    s.done[sec] = Date.now(); save(); renderExam(); return; }
+  if (t.dataset.reset) { if (!(await ask('Diesen Teil löschen und neu beginnen?'))) return;
+    const s = st(cur.id), sec = t.dataset.reset; delete s.done[sec]; delete s.t[sec];
+    const pre = {hoeren:'h',lesen:'l',schreiben:'s1-'}[sec];
+    if (pre) { Object.keys(s.a).forEach(k=>{ if (k.startsWith(pre)) delete s.a[k]; }); Object.keys(s.plays).forEach(k=>{ if (k.startsWith(pre)) delete s.plays[k]; }); }
+    if (sec==='schreiben') { s.txt = {}; ['w1','w2','w3','wf'].forEach(k=>delete s.self[k]); }
+    if (sec==='sprechen') ['p1','p2','p3'].forEach(k=>delete s.self[k]);
+    save(); renderExam(); return; }
+  if (t.dataset.resetall) { if (!(await ask('Den ganzen Test löschen und neu beginnen?'))) return;
+    const m = st(cur.id).mode; delete store[cur.id]; st(cur.id).mode = m; save(); sect='hoeren'; renderExam(); }
+});
+document.addEventListener('input', e => {
+  if (!cur) return; const s = st(cur.id), el = e.target;
+  if (el.id === 'wtext') { s.txt.w = el.value; save(); $('#wc').innerHTML = hintHtml(writingHints(el.value, cur.schreiben.teil2.formal)); }
+  else if (el.dataset.id) { s.a[el.dataset.id] = el.value; save(); }
+});
+document.addEventListener('change', e => {
+  if (!cur) return; const el = e.target, s = st(cur.id);
+  if (el.dataset.self) { s.self[el.dataset.self] = +el.value; save(); }
+  else if (el.dataset.id && el.type==='radio') { s.a[el.dataset.id] = el.value; save(); }
+});
+function route(){ const m = location.hash.match(/^#test-(\d)-(hoeren|lesen|schreiben|sprechen|ergebnis)$/); if (m && D.exams.some(e=>e.id==m[1])) open(m[1], m[2]); else renderHome(); }
+window.addEventListener('hashchange', () => { const m = location.hash.match(/^#test-(\d)-(\w+)$/); if (!cur || !m || m[1]!=cur.id || m[2]!==sect) route(); });
+route();
+}
+</script>
+</body>
+</html>

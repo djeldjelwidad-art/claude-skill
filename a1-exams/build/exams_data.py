@@ -1,0 +1,705 @@
+# -*- coding: utf-8 -*-
+"""Content of the four A1 model exams (Goethe-Zertifikat A1: Start Deutsch 1 format).
+
+All texts are original, written for this practice set in the format of the
+official exam: Hören (3 Teile, 15 items), Lesen (3 Teile, 15 items),
+Schreiben (2 Teile), Sprechen (3 Teile).
+
+Dialogue lines are "SPEAKER: text". Speakers map to voices in build_audio.py.
+Audio text may differ from display text: write "spoken|shown" to show a
+different form in the transcript (e.g. digits) than the one the voice reads.
+"""
+
+EXAMS = []
+
+# ---------------------------------------------------------------------------
+# MODELLTEST 1
+# ---------------------------------------------------------------------------
+EXAMS.append({
+    "id": 1,
+    "title": "Modelltest 1",
+    "hoeren": {
+        "teil1": [
+            {"q": "Wie viel bezahlt der Mann?", "options": ["12 Euro", "15 Euro", "20 Euro"], "answer": 0,
+             "dialogue": [
+                 "M1: Entschuldigung, was kostet das T-Shirt hier?",
+                 "F1: Das blaue? Das kostet zwanzig Euro.",
+                 "M1: Oh, das ist aber teuer. Und das rote?",
+                 "F1: Das rote ist heute im Angebot. Nur zwölf Euro.",
+                 "M1: Gut, dann nehme ich das rote.",
+             ]},
+            {"q": "Wann beginnt der Deutschkurs morgen?", "options": ["um 8.30 Uhr", "um 9.00 Uhr", "um 9.30 Uhr"], "answer": 2,
+             "dialogue": [
+                 "F2: Hallo Peter! Beginnt der Deutschkurs morgen wieder um neun?",
+                 "M2: Nein, morgen beginnen wir erst um halb zehn.",
+                 "F2: Um halb zehn? Warum denn?",
+                 "M2: Frau Weber hat um neun einen Termin beim Arzt.",
+                 "F2: Ach so. Dann kann ich noch in Ruhe frühstücken.",
+             ]},
+            {"q": "Wo sind die Toiletten?", "options": ["im Erdgeschoss", "im ersten Stock", "im zweiten Stock"], "answer": 2,
+             "dialogue": [
+                 "M3: Entschuldigung, wo sind hier die Toiletten?",
+                 "F3: Hier im Erdgeschoss gibt es leider keine. Gehen Sie bitte in den zweiten Stock. Dort rechts.",
+                 "M3: Im zweiten Stock, rechts. Vielen Dank!",
+                 "F3: Bitte schön.",
+             ]},
+            {"q": "Was isst die Frau?", "options": ["Pizza", "Salat", "Fisch"], "answer": 1,
+             "dialogue": [
+                 "M2: Guten Abend. Was möchten Sie essen?",
+                 "F4: Hm, ich weiß noch nicht. Ist der Fisch gut?",
+                 "M2: Der Fisch ist heute leider aus. Aber die Pizza ist sehr gut.",
+                 "F4: Nein, eine Pizza ist mir zu viel. Ich nehme einen Salat mit Käse, bitte.",
+                 "M2: Gern. Und was möchten Sie trinken?",
+                 "F4: Ein Wasser, bitte.",
+             ]},
+            {"q": "Welche Telefonnummer hat Herr Schulz?", "options": ["0341 56 72 90", "0341 56 27 90", "0341 65 72 09"], "answer": 0,
+             "dialogue": [
+                 "F1: Praxis Doktor Lang, guten Tag.",
+                 "M4: Guten Tag, hier ist Schulz. Ich möchte bitte einen Termin.",
+                 "F1: Gern. Wie ist Ihre Telefonnummer, Herr Schulz?",
+                 "M4: Null drei vier eins, sechsundfünfzig, zweiundsiebzig, neunzig.|0341 – 56 – 72 – 90.",
+                 "F1: Also: null drei vier eins, sechsundfünfzig, zweiundsiebzig, neunzig.|Also: 0341 – 56 – 72 – 90.",
+                 "M4: Ja, richtig.",
+             ]},
+            {"q": "Wie fährt Lisa heute zur Arbeit?", "options": ["mit dem Bus", "mit dem Fahrrad", "mit dem Auto"], "answer": 1,
+             "dialogue": [
+                 "M1: Lisa, fährst du heute mit dem Auto zur Arbeit?",
+                 "F2: Nein, mein Auto ist kaputt.",
+                 "M1: Und mit dem Bus?",
+                 "F2: Der Bus ist mir zu langsam. Ich fahre mit dem Fahrrad. Das Wetter ist ja schön.",
+             ]},
+        ],
+        "teil2": [
+            {"place": "Am Bahnhof", "statement": "Der Zug nach Hamburg kommt pünktlich.", "answer": False,
+             "text": ["N2: Achtung am Gleis fünf: Der Intercity nach Hamburg, planmäßige Abfahrt vierzehn Uhr zwanzig, hat heute circa fünfzehn Minuten Verspätung. Wir bitten um Entschuldigung.|Achtung am Gleis 5: Der Intercity nach Hamburg, planmäßige Abfahrt 14:20 Uhr, hat heute circa 15 Minuten Verspätung. Wir bitten um Entschuldigung."]},
+            {"place": "Im Kaufhaus", "statement": "Schuhe sind heute billiger.", "answer": True,
+             "text": ["F3: Liebe Kundinnen und Kunden! Heute im dritten Stock: alle Schuhe dreißig Prozent billiger. Besuchen Sie unsere Schuhabteilung im dritten Stock!|Liebe Kundinnen und Kunden! Heute im 3. Stock: alle Schuhe 30 % billiger. Besuchen Sie unsere Schuhabteilung im 3. Stock!"]},
+            {"place": "Am Flughafen", "statement": "Frau Gomez soll zum Ausgang B 21 kommen.", "answer": False,
+             "text": ["F1: Frau Maria Gomez, gebucht auf den Flug nach Madrid: Bitte kommen Sie sofort zum Ausgang B zwölf. Frau Maria Gomez, bitte sofort zum Ausgang B zwölf.|Frau Maria Gomez, gebucht auf den Flug nach Madrid: Bitte kommen Sie sofort zum Ausgang B 12. Frau Maria Gomez, bitte sofort zum Ausgang B 12."]},
+            {"place": "Im Radio", "statement": "Morgen regnet es.", "answer": True,
+             "text": ["M3: Und jetzt das Wetter: Heute ist es in ganz Deutschland sonnig und warm, bis fünfundzwanzig Grad. Morgen kommt Regen aus dem Westen, und es wird kühler.|Und jetzt das Wetter: Heute ist es in ganz Deutschland sonnig und warm, bis 25 Grad. Morgen kommt Regen aus dem Westen, und es wird kühler."]},
+        ],
+        "teil3": [
+            {"q": "Wann gibt es Mittagessen?", "options": ["am Samstag um 12 Uhr", "am Sonntag um 12 Uhr", "am Sonntag um 14 Uhr"], "answer": 1,
+             "text": ["F4: Hallo Sandra, hier ist Mama. Kommst du am Sonntag zum Mittagessen? Papa kocht Gulasch. Wir essen um zwölf Uhr. Ruf mich bitte zurück. Tschüs!"]},
+            {"q": "Was soll Herr Müller machen?", "options": ["das Auto heute abholen", "morgen anrufen", "das Auto morgen bringen"], "answer": 0,
+             "text": ["M2: Guten Tag, Herr Müller, hier ist das Autohaus Becker. Ihr Auto ist fertig. Sie können es heute bis achtzehn Uhr abholen. Morgen haben wir geschlossen. Auf Wiederhören.|Guten Tag, Herr Müller, hier ist das Autohaus Becker. Ihr Auto ist fertig. Sie können es heute bis 18 Uhr abholen. Morgen haben wir geschlossen. Auf Wiederhören."]},
+            {"q": "Wann möchte Jan ins Kino gehen?", "options": ["heute Abend", "am Donnerstag", "am Freitag"], "answer": 2,
+             "text": ["M1: Hallo Tom, hier ist Jan. Wir wollen doch heute Abend ins Kino gehen. Ich kann leider nicht, ich muss arbeiten. Können wir am Freitag gehen? Ruf mich bitte an. Meine Nummer ist null eins sieben neun, drei drei, vier acht, fünf eins.|Hallo Tom, hier ist Jan. Wir wollen doch heute Abend ins Kino gehen. Ich kann leider nicht, ich muss arbeiten. Können wir am Freitag gehen? Ruf mich bitte an. Meine Nummer ist 0179 33 48 51."]},
+            {"q": "Was muss Frau Klein bis Mittwoch machen?", "options": ["Bücher zurückbringen", "Bücher kaufen", "die Bibliothek anrufen"], "answer": 0,
+             "text": ["F1: Guten Tag, hier ist die Stadtbibliothek. Frau Klein, Sie haben noch drei Bücher von uns. Bitte bringen Sie die Bücher bis Mittwoch zurück. Vielen Dank und auf Wiederhören."]},
+            {"q": "Was kauft Lukas?", "options": ["Brot und Wurst", "Käse und Tomaten", "Milch und Butter"], "answer": 1,
+             "text": ["M4: Hallo Eva, hier ist Lukas. Ich bin gerade im Supermarkt. Brauchen wir noch Milch? Ich glaube nicht, oder? Ich kaufe Käse und Tomaten. Ach ja, und Eier! Bis gleich."]},
+        ],
+    },
+    "lesen": {
+        "teil1": [
+            {"type": "E-Mail", "from": "julia.meyer@web.de", "to": "Sara", "subject": "Deine Party",
+             "text": "Liebe Sara,\n\nvielen Dank für deine Einladung! Ich komme gern am Samstag zu deiner Party. Leider kann ich erst um 20 Uhr kommen, denn ich arbeite bis 19 Uhr.\n\nSoll ich etwas mitbringen? Ich mache gern einen Kartoffelsalat. Mein Freund Paul möchte auch mitkommen. Ist das okay?\n\nBis Samstag!\nJulia",
+             "items": [
+                 {"s": "Julia kommt am Samstag zur Party.", "a": True},
+                 {"s": "Julia arbeitet am Samstag bis 20 Uhr.", "a": False},
+                 {"s": "Julia möchte einen Salat mitbringen.", "a": True},
+             ]},
+            {"type": "Notiz", "text": "Hallo Herr Wagner,\n\nich bin heute nicht im Büro. Mein Sohn ist krank und ich muss zu Hause bleiben. Morgen bin ich wieder da.\n\nDie Briefe für Frau Lenz liegen auf meinem Schreibtisch. Können Sie die Briefe bitte heute zur Post bringen?\n\nVielen Dank!\nPetra Hoffmann",
+             "items": [
+                 {"s": "Frau Hoffmann ist krank.", "a": False},
+                 {"s": "Herr Wagner soll die Briefe zur Post bringen.", "a": True},
+             ]},
+        ],
+        "teil2": [
+            {"q": "Sie möchten am Wochenende einen Deutschkurs machen.",
+             "a": {"site": "www.vhs-mitte.de", "title": "Volkshochschule Mitte", "text": "Deutsch A1 für Anfänger\nMontag bis Freitag, 18–20 Uhr\nKursbeginn: 3. März"},
+             "b": {"site": "www.lingua-sprachen.de", "title": "Sprachschule Lingua", "text": "Intensivkurs Deutsch A1\nsamstags und sonntags, 10–15 Uhr\nkleine Gruppen!"},
+             "answer": "b"},
+            {"q": "Sie suchen eine Wohnung für sich und Ihre Familie (zwei Kinder).",
+             "a": {"site": "www.wohnen-heute.de", "title": "3-Zimmer-Wohnung", "text": "85 m², Küche, Bad, Balkon\nnahe Schule und Kindergarten\n950 € warm"},
+             "b": {"site": "www.studi-zimmer.de", "title": "1-Zimmer-Apartment", "text": "30 m², möbliert\nideal für Studenten\n450 € warm"},
+             "answer": "a"},
+            {"q": "Sie möchten am Sonntag frische Brötchen kaufen.",
+             "a": {"site": "www.baeckerei-krause.de", "title": "Bäckerei Krause", "text": "Öffnungszeiten:\nMo–Sa 6–18 Uhr\nSonntag geschlossen"},
+             "b": {"site": "www.sonnenschein-backt.de", "title": "Bäckerei Sonnenschein", "text": "Täglich frisch für Sie da:\n7–12 Uhr – auch am Sonntag!"},
+             "answer": "b"},
+            {"q": "Sie möchten mit dem Zug von Berlin nach München fahren und das Ticket online kaufen.",
+             "a": {"site": "www.bahn-ticket.de", "title": "Bahn-Ticket", "text": "Fahrkarten für ganz Deutschland\nonline buchen – schnell und einfach"},
+             "b": {"site": "www.flug-billig.de", "title": "Flug-Billig", "text": "Flüge in ganz Europa\nschon ab 29 €"},
+             "answer": "a"},
+            {"q": "Ihr Fahrrad ist kaputt.",
+             "a": {"site": "www.radwerkstatt-mueller.de", "title": "Radwerkstatt Müller", "text": "Reparatur für alle Fahrräder\nschnell und günstig\nMo–Fr 9–18 Uhr"},
+             "b": {"site": "www.rad-mieten.de", "title": "Fahrradverleih am Bahnhof", "text": "Fahrräder mieten\nab 10 € pro Tag"},
+             "answer": "a"},
+        ],
+        "teil3": [
+            {"where": "An der Tür einer Arztpraxis", "sign": "Praxis Dr. Sommer\n\nWir sind im Urlaub:\n1. bis 14. August\n\nVertretung: Dr. Klein\nGartenstraße 5", "s": "Sie können im August zu Dr. Klein gehen.", "a": True},
+            {"where": "Im Supermarkt", "sign": "NEU!\nWir haben jetzt auch\nsonntags von 10 bis 16 Uhr\nfür Sie geöffnet!", "s": "Der Supermarkt ist am Sonntag geschlossen.", "a": False},
+            {"where": "Am Schwimmbad", "sign": "Heute wegen Reparatur\ngeschlossen!\n\nAb morgen wieder geöffnet.", "s": "Sie können heute hier schwimmen.", "a": False},
+            {"where": "In der Sprachschule", "sign": "Kurs A1 (Frau Berg)\nheute nicht in Raum 12,\nsondern in Raum 21 (2. Stock)", "s": "Der Kurs ist heute im zweiten Stock.", "a": True},
+            {"where": "Am Bahnhof", "sign": "Fahrkarten bekommen Sie\nam Automaten oder\nim Reisezentrum (6–22 Uhr)", "s": "Sie können nur im Reisezentrum Fahrkarten kaufen.", "a": False},
+        ],
+    },
+    "schreiben": {
+        "teil1": {
+            "situation": "Ihre Freundin Ana Silva möchte einen Deutschkurs an der Sprachschule „Deutsch Aktiv“ in Köln machen. Im Formular fehlen fünf Informationen. Helfen Sie Ana und schreiben Sie die fünf fehlenden Informationen in das Formular.",
+            "text": "Ana Silva kommt aus Brasilien und ist 26 Jahre alt. Sie wohnt jetzt in Köln, in der Bahnhofstraße 14, 50667 Köln. Sie spricht Portugiesisch und Englisch. Ana arbeitet am Tag, sie möchte am Abend lernen. Sie bezahlt mit Kreditkarte.",
+            "form_title": "Sprachschule Deutsch Aktiv – Anmeldung",
+            "fields": [
+                {"label": "Familienname", "given": "Silva"},
+                {"label": "Vorname", "given": "Ana"},
+                {"label": "Alter", "accept": ["26", "26 jahre", "sechsundzwanzig"]},
+                {"label": "Herkunftsland", "accept": ["brasilien"]},
+                {"label": "Straße, Hausnummer", "given": "Bahnhofstraße 14"},
+                {"label": "PLZ, Wohnort", "accept": ["50667 köln", "50667, köln", "köln 50667"]},
+                {"label": "Sprachen", "accept": ["portugiesisch und englisch", "portugiesisch, englisch", "englisch und portugiesisch", "englisch, portugiesisch", "portugiesisch englisch"]},
+                {"label": "Kurszeit", "choice": ["Vormittag", "Nachmittag", "Abend"], "answer": "Abend"},
+                {"label": "Zahlungsweise", "given": "Kreditkarte"},
+            ],
+        },
+        "teil2": {
+            "task": "Sie haben am Samstag Geburtstag und machen eine Party. Schreiben Sie an Ihren Freund Markus.",
+            "points": ["Warum schreiben Sie?", "Wann und wo ist die Party?", "Was soll Markus mitbringen?"],
+            "formal": False,
+            "model": "Lieber Markus,\n\nam Samstag habe ich Geburtstag und ich mache eine Party. Ich möchte dich gern einladen! Die Party ist am Samstag um 19 Uhr bei mir zu Hause. Kannst du bitte deine Gitarre und ein paar Getränke mitbringen?\n\nViele Grüße\nAnna",
+        },
+    },
+    "sprechen": {
+        "teil1": {
+            "followup": {"q": "Buchstabieren Sie bitte Ihren Familiennamen.", "model": "C – O – S – T – A.", "spoken": "C. O. S. T. A."},
+            "model": "Guten Tag! Mein Name ist Daniel Costa. Ich bin dreißig Jahre alt. Ich komme aus Portugal und wohne jetzt in Köln. Ich spreche Portugiesisch, Englisch und ein bisschen Deutsch. Ich bin Koch von Beruf. Mein Hobby ist Fußball.",
+            "model_voice": "M2",
+        },
+        "teil2": {
+            "theme": "Einkaufen",
+            "cards": [
+                {"word": "Obst", "q": "Was für Obst kaufst du gern?", "a": "Ich kaufe gern Äpfel und Bananen."},
+                {"word": "Supermarkt", "q": "Wann gehst du in den Supermarkt?", "a": "Ich gehe meistens am Samstag in den Supermarkt."},
+                {"word": "Kleidung", "q": "Wo kaufst du deine Kleidung?", "a": "Ich kaufe meine Kleidung oft im Internet."},
+                {"word": "Geschenk", "q": "Kaufst du gern Geschenke?", "a": "Ja, sehr gern. Meine Mutter bekommt oft Blumen von mir."},
+                {"word": "Brot", "q": "Wo kaufst du Brot?", "a": "Ich kaufe Brot in der Bäckerei neben meiner Wohnung."},
+                {"word": "Geld", "q": "Wie viel Geld brauchst du pro Woche für Essen?", "a": "Ich brauche ungefähr sechzig Euro pro Woche."},
+            ],
+        },
+        "teil3": {
+            "cards": [
+                {"icon": "🪟", "label": "Fenster", "req": "Können Sie bitte das Fenster aufmachen?", "resp": "Ja, natürlich. Gern."},
+                {"icon": "🖊️", "label": "Kugelschreiber", "req": "Kannst du mir bitte einen Kuli geben?", "resp": "Hier, bitte schön."},
+                {"icon": "☕", "label": "Kaffee", "req": "Einen Kaffee, bitte.", "resp": "Gern. Mit Milch und Zucker?"},
+                {"icon": "📱", "label": "Handy", "req": "Darf ich bitte kurz dein Handy benutzen?", "resp": "Ja, klar. Hier ist es."},
+                {"icon": "🚪", "label": "Tür", "req": "Machen Sie bitte die Tür zu.", "resp": "Ja, sofort."},
+                {"icon": "💧", "label": "Wasser", "req": "Ich möchte bitte ein Glas Wasser.", "resp": "Gern, mit oder ohne Kohlensäure?"},
+            ],
+        },
+    },
+})
+
+# ---------------------------------------------------------------------------
+# MODELLTEST 2
+# ---------------------------------------------------------------------------
+EXAMS.append({
+    "id": 2,
+    "title": "Modelltest 2",
+    "hoeren": {
+        "teil1": [
+            {"q": "Welche Hausnummer hat Familie Berger?", "options": ["17", "70", "71"], "answer": 2,
+             "dialogue": [
+                 "F3: Entschuldigung, wohnt hier Familie Berger?",
+                 "M2: Nein, das hier ist Nummer siebzehn. Die Bergers wohnen in Nummer einundsiebzig. Da vorne, das gelbe Haus.",
+                 "F3: Einundsiebzig. Danke schön!",
+             ]},
+            {"q": "Wann hat Frau Koch einen Termin?", "options": ["am Montag um 10 Uhr", "am Dienstag um 10 Uhr", "am Dienstag um 11 Uhr"], "answer": 1,
+             "dialogue": [
+                 "M1: Friseursalon Haarmonie, guten Tag.",
+                 "F1: Guten Tag, hier ist Koch. Ich möchte bitte einen Termin am Montag.",
+                 "M1: Am Montag haben wir leider geschlossen. Geht es am Dienstag? Um zehn Uhr?",
+                 "F1: Dienstag um zehn, ja, das passt.",
+                 "M1: Gut, Frau Koch, dann bis Dienstag.",
+             ]},
+            {"q": "Was trinkt der Mann?", "options": ["Tee", "Kaffee", "Saft"], "answer": 0,
+             "dialogue": [
+                 "F2: Möchtest du einen Kaffee?",
+                 "M3: Nein danke, Kaffee trinke ich am Abend nicht. Hast du Tee?",
+                 "F2: Ja, Pfefferminztee oder Früchtetee.",
+                 "M3: Pfefferminztee, bitte.",
+             ]},
+            {"q": "Wohin fährt die Familie im Urlaub?", "options": ["ans Meer", "in die Berge", "nach Berlin"], "answer": 1,
+             "dialogue": [
+                 "M4: Fahrt ihr im Sommer wieder ans Meer?",
+                 "F4: Nein, dieses Jahr nicht. Die Kinder möchten wandern. Wir fahren in die Berge, nach Österreich.",
+                 "M4: Toll! Und wie lange?",
+                 "F4: Zwei Wochen.",
+             ]},
+            {"q": "Wie spät ist es?", "options": ["3.15 Uhr", "3.45 Uhr", "4.15 Uhr"], "answer": 1,
+             "dialogue": [
+                 "M2: Entschuldigung, wie spät ist es?",
+                 "F1: Es ist Viertel vor vier.",
+                 "M2: Oh, schon so spät? Mein Bus fährt um vier. Danke!",
+             ]},
+            {"q": "Wo ist das Handy?", "options": ["in der Tasche", "auf dem Tisch", "im Auto"], "answer": 2,
+             "dialogue": [
+                 "F3: Thomas, hast du mein Handy gesehen? Es ist nicht in meiner Tasche.",
+                 "M1: Liegt es vielleicht auf dem Tisch in der Küche?",
+                 "F3: Nein, da habe ich schon gesucht.",
+                 "M1: Vielleicht im Auto? Du hast doch im Auto telefoniert.",
+                 "F3: Ach ja, stimmt! Da ist es bestimmt.",
+             ]},
+        ],
+        "teil2": [
+            {"place": "Im Supermarkt", "statement": "Der Supermarkt schließt bald.", "answer": True,
+             "text": ["F2: Liebe Kundinnen und Kunden, unser Markt schließt in zehn Minuten. Bitte gehen Sie jetzt zur Kasse. Vielen Dank für Ihren Einkauf.|Liebe Kundinnen und Kunden, unser Markt schließt in 10 Minuten. Bitte gehen Sie jetzt zur Kasse. Vielen Dank für Ihren Einkauf."]},
+            {"place": "Am Bahnhof", "statement": "Die S-Bahn nach Potsdam fährt heute von Gleis 3.", "answer": False,
+             "text": ["N2: Information zu Gleis drei: Die S-Bahn nach Potsdam fährt heute nicht von Gleis drei, sondern von Gleis sieben. Ich wiederhole: Die S-Bahn nach Potsdam heute von Gleis sieben.|Information zu Gleis 3: Die S-Bahn nach Potsdam fährt heute nicht von Gleis 3, sondern von Gleis 7. Ich wiederhole: Die S-Bahn nach Potsdam heute von Gleis 7."]},
+            {"place": "Im Museum", "statement": "Das Café ist heute bis 17 Uhr geöffnet.", "answer": False,
+             "text": ["F4: Liebe Besucherinnen und Besucher, das Museum ist heute nur bis siebzehn Uhr geöffnet. Unser Café im Erdgeschoss schließt schon um sechzehn Uhr dreißig.|Liebe Besucherinnen und Besucher, das Museum ist heute nur bis 17 Uhr geöffnet. Unser Café im Erdgeschoss schließt schon um 16:30 Uhr."]},
+            {"place": "Im Radio", "statement": "Auf der A3 gibt es einen Stau.", "answer": True,
+             "text": ["M3: Und jetzt die Verkehrsmeldungen: Auf der A drei zwischen Frankfurt und Würzburg gibt es acht Kilometer Stau. Bitte fahren Sie vorsichtig.|Und jetzt die Verkehrsmeldungen: Auf der A3 zwischen Frankfurt und Würzburg gibt es 8 Kilometer Stau. Bitte fahren Sie vorsichtig."]},
+        ],
+        "teil3": [
+            {"q": "Wann möchte Herr Lorenz Frau Becker treffen?", "options": ["am Donnerstag", "am Freitag um 9 Uhr", "am Freitag um 10 Uhr"], "answer": 1,
+             "text": ["M2: Guten Tag, Frau Becker, hier ist Lorenz von der Firma Weber. Unser Treffen am Donnerstag geht leider nicht. Können wir uns am Freitag um neun Uhr treffen? Bitte rufen Sie mich zurück. Danke.|Guten Tag, Frau Becker, hier ist Lorenz von der Firma Weber. Unser Treffen am Donnerstag geht leider nicht. Können wir uns am Freitag um 9 Uhr treffen? Bitte rufen Sie mich zurück. Danke."]},
+            {"q": "Wo soll Max die Oma abholen?", "options": ["am Flughafen", "am Busbahnhof", "am Hauptbahnhof"], "answer": 2,
+             "text": ["F5: Hallo Max, hier ist Oma. Ich komme morgen um fünfzehn Uhr am Hauptbahnhof an. Kannst du mich bitte abholen? Ich habe einen schweren Koffer. Danke, mein Schatz!|Hallo Max, hier ist Oma. Ich komme morgen um 15 Uhr am Hauptbahnhof an. Kannst du mich bitte abholen? Ich habe einen schweren Koffer. Danke, mein Schatz!"]},
+            {"q": "Was soll Frau Yilmaz mitbringen?", "options": ["ihre Versicherungskarte", "ihren Ausweis", "Geld"], "answer": 0,
+             "text": ["F1: Guten Tag, hier ist die Praxis Doktor Neumann. Frau Yilmaz, Ihre Ergebnisse sind da. Bitte kommen Sie morgen um zehn Uhr dreißig in die Praxis. Und bringen Sie bitte Ihre Versicherungskarte mit. Auf Wiederhören.|Guten Tag, hier ist die Praxis Dr. Neumann. Frau Yilmaz, Ihre Ergebnisse sind da. Bitte kommen Sie morgen um 10:30 Uhr in die Praxis. Und bringen Sie bitte Ihre Versicherungskarte mit. Auf Wiederhören."]},
+            {"q": "Wann treffen sich Anna und Lena?", "options": ["um 19.30 Uhr", "um 20.00 Uhr", "um 20.30 Uhr"], "answer": 0,
+             "text": ["F3: Hi Anna, hier ist Lena. Ich habe zwei Karten für das Konzert am Samstag. Kommst du mit? Das Konzert beginnt um acht. Wir treffen uns um halb acht vor dem Theater, okay? Ruf mich an!"]},
+            {"q": "Wie viel kostet die Reparatur?", "options": ["58 Euro", "85 Euro", "95 Euro"], "answer": 1,
+             "text": ["M4: Guten Tag, hier ist Elektro Schmidt. Ihre Waschmaschine ist repariert. Die Reparatur kostet fünfundachtzig Euro. Wir bringen die Maschine am Montag zu Ihnen. Auf Wiederhören.|Guten Tag, hier ist Elektro Schmidt. Ihre Waschmaschine ist repariert. Die Reparatur kostet 85 Euro. Wir bringen die Maschine am Montag zu Ihnen. Auf Wiederhören."]},
+        ],
+    },
+    "lesen": {
+        "teil1": [
+            {"type": "E-Mail", "from": "markus.k@gmx.de", "to": "Tina", "subject": "Grüße aus Berlin",
+             "text": "Hallo Tina,\n\nich bin jetzt in Berlin! Die Stadt ist toll, aber sehr groß. Ich wohne bei meinem Bruder, er hat eine Wohnung in Kreuzberg.\n\nAm Montag beginne ich meinen neuen Job. Ich arbeite in einem Hotel an der Rezeption. Am Wochenende besuche ich ein Museum und gehe in den Zoo.\n\nKommst du mich im Mai besuchen? Das wäre super!\n\nViele Grüße\nMarkus",
+             "items": [
+                 {"s": "Markus wohnt allein in Berlin.", "a": False},
+                 {"s": "Markus arbeitet ab Montag in einem Hotel.", "a": True},
+                 {"s": "Markus lädt Tina nach Berlin ein.", "a": True},
+             ]},
+            {"type": "Aushang", "text": "Liebe Nachbarn,\n\nam Samstag, 12. Juni, feiern wir unser Hausfest im Garten. Beginn: 16 Uhr.\n\nBitte bringen Sie etwas zu essen mit. Getränke gibt es von uns.\n\nBei Regen feiern wir im Keller.\n\nFamilie Öztürk, 2. Stock",
+             "items": [
+                 {"s": "Die Nachbarn sollen Getränke mitbringen.", "a": False},
+                 {"s": "Wenn es regnet, ist das Fest im Keller.", "a": True},
+             ]},
+        ],
+        "teil2": [
+            {"q": "Sie möchten Deutsch lernen, aber Sie haben nur am Abend Zeit.",
+             "a": {"site": "www.deutsch-kompakt.de", "title": "Deutsch Kompakt", "text": "Kurse am Vormittag\nMo–Fr 9–12 Uhr"},
+             "b": {"site": "www.abendschule-sprachen.de", "title": "Abendschule Sprachen", "text": "Abendkurs Deutsch A1\nDi und Do 18.30–21 Uhr"},
+             "answer": "b"},
+            {"q": "Sie möchten am Abend mit Freunden essen gehen.",
+             "a": {"site": "www.da-mario.de", "title": "Ristorante Da Mario", "text": "Italienische Küche\ntäglich 12–23 Uhr\nReservierung: 030 445566"},
+             "b": {"site": "www.cafe-morgenrot.de", "title": "Café Morgenrot", "text": "Frühstück und Kuchen\ntäglich 7–15 Uhr"},
+             "answer": "a"},
+            {"q": "Sie brauchen einen Tisch und Stühle. Die Möbel müssen nicht neu sein.",
+             "a": {"site": "www.moebel-koenig.de", "title": "Möbelhaus König", "text": "Neue Küchen und Betten\njetzt 20 % Rabatt!"},
+             "b": {"site": "www.flohmarkt-stadt.de", "title": "Flohmarkt am Sonntag", "text": "Gebrauchte Möbel, Bücher, Kleidung\nMarktplatz, 8–14 Uhr"},
+             "answer": "b"},
+            {"q": "Ihr Sohn ist sechs Jahre alt. Er möchte schwimmen lernen.",
+             "a": {"site": "www.hallenbad-nord.de", "title": "Hallenbad Nord", "text": "Schwimmkurse für Kinder\nab 5 Jahren\nAnmeldung an der Kasse"},
+             "b": {"site": "www.aqua-fit.de", "title": "Aqua-Fit", "text": "Wassergymnastik für Senioren\nMittwoch, 10 Uhr"},
+             "answer": "a"},
+            {"q": "Sie möchten am Samstag nach Hamburg fahren und wenig bezahlen.",
+             "a": {"site": "www.taxi-zentrale.de", "title": "Taxi-Zentrale", "text": "Fahrten in der Stadt\n24 Stunden für Sie da"},
+             "b": {"site": "www.fernbus-reisen.de", "title": "Fernbus-Reisen", "text": "Berlin – Hamburg\nab 15 €, täglich"},
+             "answer": "b"},
+        ],
+        "teil3": [
+            {"where": "An der Post", "sign": "Liebe Kundinnen und Kunden,\nab 1. März finden Sie uns\nin der Goethestraße 10.", "s": "Die Post ist ab März in einer anderen Straße.", "a": True},
+            {"where": "An einem Restaurant", "sign": "Mittagsmenü\nMo–Fr 11.30–14.30 Uhr\nSuppe + Hauptgericht: 9,90 €", "s": "Am Samstag gibt es auch das Mittagsmenü.", "a": False},
+            {"where": "Am Kino", "sign": "KINOTAG!\nJeden Dienstag:\nalle Filme nur 6 Euro", "s": "Am Dienstag sind die Karten billiger.", "a": True},
+            {"where": "Im Hausflur", "sign": "Bitte keine Fahrräder\nim Flur abstellen!\nFahrradkeller: Eingang rechts", "s": "Sie dürfen Ihr Fahrrad in den Flur stellen.", "a": False},
+            {"where": "An einer Arztpraxis", "sign": "Sprechzeiten:\nMo, Di, Do 8–12 und 15–18 Uhr\nMi, Fr 8–12 Uhr", "s": "Am Mittwochnachmittag ist die Praxis geschlossen.", "a": True},
+        ],
+    },
+    "schreiben": {
+        "teil1": {
+            "situation": "Herr Kenji Tanaka möchte im Fitnessstudio „FitPlus“ Mitglied werden. Im Formular fehlen fünf Informationen. Helfen Sie Herrn Tanaka und schreiben Sie die fünf fehlenden Informationen in das Formular.",
+            "text": "Kenji Tanaka kommt aus Japan. Er ist am 3. Mai 1990 geboren. Er wohnt in der Leopoldstraße 25, 80802 München. Seine Handynummer ist 0176 2345678. Von Montag bis Freitag arbeitet er viel, er möchte nur am Wochenende trainieren. Er bezahlt jeden Monat.",
+            "form_title": "FitPlus – Mitgliedsantrag",
+            "fields": [
+                {"label": "Familienname", "given": "Tanaka"},
+                {"label": "Vorname", "accept": ["kenji"]},
+                {"label": "Geburtsdatum", "accept": ["03.05.1990", "3.5.1990", "3. mai 1990", "03. mai 1990", "3.05.1990", "03.5.1990"]},
+                {"label": "Adresse", "given": "Leopoldstraße 25, 80802 München"},
+                {"label": "Telefon", "accept": ["0176 2345678", "01762345678", "0176/2345678", "0176-2345678"]},
+                {"label": "Training", "choice": ["Montag–Freitag", "nur Wochenende", "jeden Tag"], "answer": "nur Wochenende"},
+                {"label": "Zahlung", "choice": ["monatlich", "jährlich"], "answer": "monatlich"},
+            ],
+        },
+        "teil2": {
+            "task": "Sie sind krank und können morgen nicht zum Deutschkurs kommen. Schreiben Sie eine E-Mail an Ihre Lehrerin, Frau Schmidt.",
+            "points": ["Entschuldigen Sie sich.", "Warum kommen Sie nicht?", "Bitten Sie um die Hausaufgaben."],
+            "formal": True,
+            "model": "Liebe Frau Schmidt,\n\nes tut mir leid, aber ich kann morgen nicht zum Deutschkurs kommen. Ich bin krank und habe Fieber. Ich muss zu Hause bleiben. Können Sie mir bitte die Hausaufgaben per E-Mail schicken?\n\nVielen Dank und viele Grüße\nAli Demir",
+        },
+    },
+    "sprechen": {
+        "teil1": {
+            "followup": {"q": "Wie ist Ihre Telefonnummer?", "model": "Meine Nummer ist 0152 34 87 61.", "spoken": "Meine Nummer ist null eins fünf zwei, vierunddreißig, siebenundachtzig, einundsechzig."},
+            "model": "Hallo! Ich heiße Leila Karimi. Ich bin vierundzwanzig Jahre alt und komme aus dem Iran. Ich wohne in Hamburg. Ich spreche Persisch, Englisch und Deutsch. Ich bin Studentin. Ich lese gern und ich schwimme gern.",
+            "model_voice": "F2",
+        },
+        "teil2": {
+            "theme": "Freizeit",
+            "cards": [
+                {"word": "Sport", "q": "Welchen Sport machst du gern?", "a": "Ich spiele gern Tennis. Und ich jogge am Wochenende."},
+                {"word": "Kino", "q": "Wie oft gehst du ins Kino?", "a": "Ich gehe ungefähr einmal im Monat ins Kino."},
+                {"word": "Wochenende", "q": "Was machst du am Wochenende?", "a": "Am Wochenende treffe ich meine Freunde und wir kochen zusammen."},
+                {"word": "Musik", "q": "Welche Musik hörst du gern?", "a": "Ich höre gern Popmusik und manchmal Jazz."},
+                {"word": "Urlaub", "q": "Wohin fährst du im Urlaub?", "a": "Im Sommer fahre ich nach Italien, ans Meer."},
+                {"word": "Buch", "q": "Liest du gern Bücher?", "a": "Ja, ich lese gern Krimis. Am Abend lese ich im Bett."},
+            ],
+        },
+        "teil3": {
+            "cards": [
+                {"icon": "🔑", "label": "Schlüssel", "req": "Kannst du mir bitte den Schlüssel geben?", "resp": "Ja, hier ist er."},
+                {"icon": "🕒", "label": "Uhrzeit", "req": "Entschuldigung, wie spät ist es, bitte?", "resp": "Es ist halb drei."},
+                {"icon": "💡", "label": "Licht", "req": "Machen Sie bitte das Licht an.", "resp": "Ja, gern."},
+                {"icon": "🎫", "label": "Fahrkarte", "req": "Eine Fahrkarte nach Bonn, bitte.", "resp": "Einfach oder hin und zurück?"},
+                {"icon": "☂️", "label": "Regenschirm", "req": "Kannst du mir bitte deinen Regenschirm leihen?", "resp": "Ja, natürlich. Hier, bitte."},
+                {"icon": "🪑", "label": "Stuhl / Platz", "req": "Ist hier noch frei? Darf ich mich setzen?", "resp": "Ja, bitte. Der Platz ist frei."},
+            ],
+        },
+    },
+})
+
+# ---------------------------------------------------------------------------
+# MODELLTEST 3
+# ---------------------------------------------------------------------------
+EXAMS.append({
+    "id": 3,
+    "title": "Modelltest 3",
+    "hoeren": {
+        "teil1": [
+            {"q": "Welches Zimmer hat Frau Neumann?", "options": ["Zimmer 213", "Zimmer 231", "Zimmer 312"], "answer": 1,
+             "dialogue": [
+                 "M3: Guten Abend und willkommen im Hotel Lindenhof.",
+                 "F2: Guten Abend. Ich habe ein Zimmer reserviert. Mein Name ist Neumann.",
+                 "M3: Ja, Frau Neumann. Sie haben Zimmer zweihunderteinunddreißig, im zweiten Stock. Hier ist Ihr Schlüssel. Frühstück gibt es von sieben bis zehn Uhr.",
+                 "F2: Vielen Dank.",
+             ]},
+            {"q": "Was kauft die Frau?", "options": ["Äpfel", "Bananen", "Orangen"], "answer": 2,
+             "dialogue": [
+                 "M4: Guten Tag! Was darf es sein?",
+                 "F1: Ein Kilo Äpfel, bitte.",
+                 "M4: Die Äpfel sind leider schon weg. Aber die Orangen sind heute sehr gut und billig.",
+                 "F1: Gut, dann nehme ich ein Kilo Orangen.",
+             ]},
+            {"q": "Wann ist das Fußballspiel?", "options": ["am Samstag um 15.30 Uhr", "am Sonntag um 15.30 Uhr", "am Sonntag um 17.30 Uhr"], "answer": 0,
+             "dialogue": [
+                 "M1: Kommst du am Sonntag mit zum Fußball?",
+                 "F3: Am Sonntag? Ist das Spiel nicht am Samstag?",
+                 "M1: Ach ja, richtig, am Samstag. Um halb vier.",
+                 "F3: Gut, am Samstag habe ich Zeit. Ich komme mit.",
+             ]},
+            {"q": "Wo arbeitet Sabine jetzt?", "options": ["in einer Bank", "in einem Krankenhaus", "in einer Schule"], "answer": 1,
+             "dialogue": [
+                 "M2: Sabine, arbeitest du noch in der Bank?",
+                 "F4: Nein, seit Januar arbeite ich im Krankenhaus. Ich bin dort Sekretärin.",
+                 "M2: Und, gefällt es dir?",
+                 "F4: Ja, sehr. Die Kollegen sind sehr nett.",
+             ]},
+            {"q": "Wie ist das Wetter morgen?", "options": ["Die Sonne scheint.", "Es regnet.", "Es schneit."], "answer": 1,
+             "dialogue": [
+                 "F1: Wir wollen morgen im Garten grillen. Wie wird denn das Wetter?",
+                 "M3: Leider nicht so gut. Im Radio sagen sie, morgen regnet es den ganzen Tag.",
+                 "F1: Schade! Dann grillen wir eben am Sonntag.",
+             ]},
+            {"q": "Für wie viele Personen reserviert der Mann?", "options": ["für 4 Personen", "für 5 Personen", "für 6 Personen"], "answer": 2,
+             "dialogue": [
+                 "F2: Restaurant Seeblick, guten Tag.",
+                 "M1: Guten Tag. Ich möchte für Freitagabend einen Tisch reservieren.",
+                 "F2: Gern. Für wie viele Personen?",
+                 "M1: Für vier ... nein, warten Sie, meine Eltern kommen auch. Für sechs Personen, bitte.",
+                 "F2: Gut. Sechs Personen am Freitag um neunzehn Uhr. Auf welchen Namen?",
+             ]},
+        ],
+        "teil2": [
+            {"place": "Am Bahnhof", "statement": "Der Zug fährt nach Leipzig.", "answer": True,
+             "text": ["N2: Meine Damen und Herren, am Gleis zwei fährt ein: der Regionalexpress nach Leipzig. Bitte Vorsicht bei der Einfahrt.|Meine Damen und Herren, am Gleis 2 fährt ein: der Regionalexpress nach Leipzig. Bitte Vorsicht bei der Einfahrt."]},
+            {"place": "Im Kaufhaus", "statement": "Jonas wartet im ersten Stock.", "answer": False,
+             "text": ["F3: Liebe Kundinnen und Kunden: Der kleine Jonas sucht seine Mama. Jonas ist fünf Jahre alt und wartet jetzt an der Information im Erdgeschoss."]},
+            {"place": "Am Flughafen", "statement": "Der Flug nach Rom fliegt pünktlich.", "answer": False,
+             "text": ["F1: Information für die Passagiere des Fluges L H vier fünf sechs nach Rom: Ihr Flug hat eine Stunde Verspätung. Die neue Abflugzeit ist sechzehn Uhr vierzig.|Information für die Passagiere des Fluges LH 456 nach Rom: Ihr Flug hat eine Stunde Verspätung. Die neue Abflugzeit ist 16:40 Uhr."]},
+            {"place": "Im Radio", "statement": "Das Konzert kostet nichts.", "answer": True,
+             "text": ["M2: Heute Abend um zwanzig Uhr: das große Sommerkonzert im Stadtpark. Der Eintritt ist frei. Kommen Sie vorbei!|Heute Abend um 20 Uhr: das große Sommerkonzert im Stadtpark. Der Eintritt ist frei. Kommen Sie vorbei!"]},
+        ],
+        "teil3": [
+            {"q": "Warum ruft Klaus an?", "options": ["Er möchte kochen lernen.", "Er hat Geburtstag.", "Sein Computer ist kaputt."], "answer": 2,
+             "text": ["M4: Hallo Peter, hier ist Klaus. Ich habe ein Problem: Mein Computer funktioniert nicht mehr. Kannst du heute Abend vorbeikommen und mir helfen? Ich koche auch für dich! Ruf mich an. Tschüs."]},
+            {"q": "Wann beginnt der Kurs?", "options": ["am 3. September", "am 10. September", "am 13. September"], "answer": 1,
+             "text": ["F2: Guten Tag, hier ist die Sprachschule Babel. Frau Petrova, Ihr Kurs beginnt nicht am dritten, sondern am zehnten September. Die Uhrzeit bleibt gleich. Auf Wiederhören.|Guten Tag, hier ist die Sprachschule Babel. Frau Petrova, Ihr Kurs beginnt nicht am 3., sondern am 10. September. Die Uhrzeit bleibt gleich. Auf Wiederhören."]},
+            {"q": "Was soll Martin machen?", "options": ["die Kinder abholen", "einkaufen", "kochen"], "answer": 0,
+             "text": ["F4: Hallo Martin, ich bin's. Ich komme heute später nach Hause, so um acht. Kannst du bitte die Kinder vom Kindergarten abholen? Das Essen mache ich dann. Danke! Bis heute Abend."]},
+            {"q": "Was soll Frau Weiß machen?", "options": ["morgen um 9 Uhr kommen", "einen anderen Arzt suchen", "in der Praxis anrufen"], "answer": 2,
+             "text": ["F1: Guten Tag, hier ist die Zahnarztpraxis Doktor Hahn. Frau Weiß, Sie haben morgen um neun Uhr einen Termin. Leider ist Doktor Hahn krank. Bitte rufen Sie uns an, wir brauchen einen neuen Termin.|Guten Tag, hier ist die Zahnarztpraxis Dr. Hahn. Frau Weiß, Sie haben morgen um 9 Uhr einen Termin. Leider ist Dr. Hahn krank. Bitte rufen Sie uns an, wir brauchen einen neuen Termin."]},
+            {"q": "Wo treffen sich Ben und Sophie?", "options": ["im Café", "im Park", "im Kino"], "answer": 1,
+             "text": ["F3: Hallo Ben, hier ist Sophie. Wir treffen uns morgen nicht im Café, sondern im Park, am Eingang Nord. Um drei Uhr, okay? Bis morgen!"]},
+        ],
+    },
+    "lesen": {
+        "teil1": [
+            {"type": "E-Mail", "from": "mia2010@mail.de", "to": "Opa", "subject": "Grüße aus Barcelona",
+             "text": "Lieber Opa,\n\nwie geht es dir? Mir geht es gut. Ich bin jetzt in Spanien, in Barcelona. Ich mache hier einen Spanischkurs. Der Kurs ist jeden Tag von 9 bis 13 Uhr. Am Nachmittag gehe ich oft an den Strand. Das Wetter ist super: 30 Grad und Sonne!\n\nAm 20. Juli komme ich zurück nach Hause.\n\nViele Grüße\ndeine Mia",
+             "items": [
+                 {"s": "Mia lernt in Barcelona Spanisch.", "a": True},
+                 {"s": "Der Kurs ist am Nachmittag.", "a": False},
+                 {"s": "Mia bleibt bis zum 20. Juli in Spanien.", "a": True},
+             ]},
+            {"type": "Aushang im Studentenwohnheim", "text": "Fahrrad zu verkaufen!\n\nIch verkaufe mein Fahrrad. Es ist zwei Jahre alt und noch sehr gut. Preis: 150 Euro.\n\nIhr könnt das Fahrrad am Samstag ansehen. Bitte schreibt mir eine SMS: 0151 9876543.\n\nTim (Zimmer 14)",
+             "items": [
+                 {"s": "Das Fahrrad ist neu.", "a": False},
+                 {"s": "Man soll Tim eine SMS schreiben.", "a": True},
+             ]},
+        ],
+        "teil2": [
+            {"q": "Sie möchten am Samstagabend tanzen gehen.",
+             "a": {"site": "www.club-neon.de", "title": "Club Neon", "text": "Freitag und Samstag ab 22 Uhr\nMusik aus den 80ern und 90ern"},
+             "b": {"site": "www.tanzschule-weber.de", "title": "Tanzschule Weber", "text": "Tanzkurse für Paare\nMontag und Mittwoch, 19 Uhr"},
+             "answer": "a"},
+            {"q": "Sie suchen einen Job für die Sommerferien.",
+             "a": {"site": "www.jobs-mode.de", "title": "Modehaus Klein", "text": "Wir suchen Verkäufer/in\nVollzeit, unbefristet"},
+             "b": {"site": "www.freibad-west.de", "title": "Freibad West", "text": "Ferienjob im Juli und August\nan der Kasse und im Kiosk"},
+             "answer": "b"},
+            {"q": "Ihr Kind ist krank. Sie brauchen am Sonntag einen Arzt.",
+             "a": {"site": "www.kinderarzt-fuchs.de", "title": "Kinderarztpraxis Dr. Fuchs", "text": "Sprechzeiten:\nMo–Fr 8–17 Uhr"},
+             "b": {"site": "www.notdienst.de", "title": "Ärztlicher Notdienst", "text": "am Wochenende und an Feiertagen\nTelefon: 116 117"},
+             "answer": "b"},
+            {"q": "Sie haben Geburtstag und möchten einen Kuchen bestellen.",
+             "a": {"site": "www.konditorei-suess.de", "title": "Konditorei Süß", "text": "Torten und Kuchen\nauch auf Bestellung!"},
+             "b": {"site": "www.partygrill.de", "title": "Partyservice Grill", "text": "Würstchen und Steaks\nfür Ihre Feier"},
+             "answer": "a"},
+            {"q": "Sie möchten eine Stadtführung auf Englisch machen.",
+             "a": {"site": "www.stadt-info.de", "title": "Stadtinformation", "text": "Stadtführung auf Deutsch\nTreffpunkt: Rathaus, täglich 11 Uhr"},
+             "b": {"site": "www.city-tours.de", "title": "City Tours", "text": "Stadtführungen auf Deutsch,\nEnglisch und Spanisch"},
+             "answer": "b"},
+        ],
+        "teil3": [
+            {"where": "An einer Apotheke", "sign": "Notdienst heute:\nStern-Apotheke, Marktplatz 3\nTag und Nacht geöffnet", "s": "Heute Nacht können Sie in der Stern-Apotheke Medikamente kaufen.", "a": True},
+            {"where": "In der Bibliothek", "sign": "Bitte nicht essen\nund nicht trinken!", "s": "In der Bibliothek darf man Kaffee trinken.", "a": False},
+            {"where": "An einer Bäckerei", "sign": "Wir suchen ab sofort\neine Aushilfe für samstags.\nBitte im Laden fragen!", "s": "Die Bäckerei sucht eine Person für den Samstag.", "a": True},
+            {"where": "An der Bushaltestelle", "sign": "Ab Montag fährt die\nLinie 5 alle 10 Minuten.", "s": "Der Bus fährt ab Montag nur einmal pro Stunde.", "a": False},
+            {"where": "Im Hotel", "sign": "Check-out bis 11 Uhr.\nIhr Gepäck können Sie bis\n18 Uhr an der Rezeption lassen.", "s": "Sie können Ihren Koffer am Nachmittag im Hotel lassen.", "a": True},
+        ],
+    },
+    "schreiben": {
+        "teil1": {
+            "situation": "Herr Ahmed Hassan macht mit seiner Familie Urlaub am Bodensee. Er möchte ein Zimmer im Hotel „Seeblick“ in Konstanz reservieren. Im Formular fehlen fünf Informationen. Helfen Sie Herrn Hassan.",
+            "text": "Ahmed Hassan kommt mit seiner Frau und seinen zwei Kindern. Sie möchten vom 5. bis zum 12. August im Hotel bleiben. Sie brauchen ein Familienzimmer mit Frühstück. Herr Hassan bezahlt bar. Seine E-Mail-Adresse ist a.hassan@mail.com.",
+            "form_title": "Hotel Seeblick Konstanz – Zimmerreservierung",
+            "fields": [
+                {"label": "Name", "given": "Ahmed Hassan"},
+                {"label": "Anzahl der Personen", "accept": ["4", "vier", "4 personen", "vier personen"]},
+                {"label": "Anreise", "accept": ["5. august", "05.08.", "5.8.", "05.08", "5.8", "05. august", "5.08.", "am 5. august"]},
+                {"label": "Abreise", "accept": ["12. august", "12.08.", "12.8.", "12.08", "12.8", "am 12. august"]},
+                {"label": "Zimmer", "choice": ["Einzelzimmer", "Doppelzimmer", "Familienzimmer"], "answer": "Familienzimmer"},
+                {"label": "Zahlung", "choice": ["bar", "mit Kreditkarte"], "answer": "bar"},
+                {"label": "E-Mail", "given": "a.hassan@mail.com"},
+            ],
+        },
+        "teil2": {
+            "task": "Sie haben eine neue Wohnung. Schreiben Sie an Ihre Freundin Julia.",
+            "points": ["Wie ist die Wohnung?", "Wo ist die Wohnung?", "Laden Sie Julia ein."],
+            "formal": False,
+            "model": "Liebe Julia,\n\nich habe jetzt eine neue Wohnung! Sie hat zwei Zimmer, eine kleine Küche und einen Balkon. Die Wohnung ist hell und schön. Sie ist im Zentrum, in der Gartenstraße 8. Möchtest du mich am Sonntag besuchen? Wir können zusammen Kaffee trinken.\n\nLiebe Grüße\nSofia",
+        },
+    },
+    "sprechen": {
+        "teil1": {
+            "followup": {"q": "Wie ist Ihre Postleitzahl?", "model": "Meine Postleitzahl ist 04109.", "spoken": "Meine Postleitzahl ist null vier eins null neun."},
+            "model": "Guten Tag! Mein Name ist Ivan Petrenko. Ich bin achtunddreißig Jahre alt. Ich komme aus der Ukraine und wohne jetzt in Leipzig. Ich spreche Ukrainisch, Russisch und ein bisschen Deutsch. Ich bin Elektriker von Beruf. In meiner Freizeit koche ich gern und fahre Fahrrad.",
+            "model_voice": "M4",
+        },
+        "teil2": {
+            "theme": "Essen und Trinken",
+            "cards": [
+                {"word": "Frühstück", "q": "Was isst du zum Frühstück?", "a": "Ich esse ein Brötchen mit Käse und trinke einen Kaffee."},
+                {"word": "Lieblingsessen", "q": "Was ist dein Lieblingsessen?", "a": "Mein Lieblingsessen ist Pizza mit Pilzen."},
+                {"word": "Restaurant", "q": "Gehst du oft ins Restaurant?", "a": "Nein, nicht so oft. Vielleicht zweimal im Monat."},
+                {"word": "Getränk", "q": "Was trinkst du gern?", "a": "Ich trinke gern Tee und Orangensaft."},
+                {"word": "Kochen", "q": "Kochst du gern?", "a": "Ja, ich koche jeden Abend für meine Familie."},
+                {"word": "Abendessen", "q": "Wann isst du zu Abend?", "a": "Ich esse meistens um sieben Uhr zu Abend."},
+            ],
+        },
+        "teil3": {
+            "cards": [
+                {"icon": "🧂", "label": "Salz", "req": "Kannst du mir bitte das Salz geben?", "resp": "Ja, gern. Hier, bitte."},
+                {"icon": "🚕", "label": "Taxi", "req": "Können Sie mir bitte ein Taxi rufen?", "resp": "Ja, natürlich. Das Taxi kommt in fünf Minuten."},
+                {"icon": "🗺️", "label": "Stadtplan", "req": "Haben Sie einen Stadtplan für mich, bitte?", "resp": "Ja, hier, bitte. Der ist kostenlos."},
+                {"icon": "🐢", "label": "langsam sprechen", "req": "Können Sie bitte langsam sprechen?", "resp": "Ja, natürlich. Entschuldigung."},
+                {"icon": "🍰", "label": "Kuchen", "req": "Ich möchte bitte ein Stück Kuchen.", "resp": "Gern. Apfelkuchen oder Schokoladenkuchen?"},
+                {"icon": "🧳", "label": "Koffer", "req": "Können Sie mir bitte mit dem Koffer helfen?", "resp": "Ja, sicher. Kein Problem."},
+            ],
+        },
+    },
+})
+
+# ---------------------------------------------------------------------------
+# MODELLTEST 4
+# ---------------------------------------------------------------------------
+EXAMS.append({
+    "id": 4,
+    "title": "Modelltest 4",
+    "hoeren": {
+        "teil1": [
+            {"q": "Was kostet die Fahrkarte für die Frau?", "options": ["2,80 Euro", "3,20 Euro", "8,20 Euro"], "answer": 0,
+             "dialogue": [
+                 "F4: Entschuldigung, wie viel kostet eine Fahrkarte zum Flughafen?",
+                 "M2: Eine Einzelfahrkarte kostet zwei Euro achtzig.",
+                 "F4: Und eine Tageskarte?",
+                 "M2: Die kostet acht Euro zwanzig.",
+                 "F4: Ich fahre nur einmal. Dann nehme ich eine Einzelfahrkarte.",
+             ]},
+            {"q": "Welche Farbe hat die Jacke?", "options": ["schwarz", "blau", "grün"], "answer": 2,
+             "dialogue": [
+                 "F1: Guten Tag. Ich habe gestern meine Jacke hier im Restaurant vergessen.",
+                 "M3: Wie sieht die Jacke denn aus? Ist sie schwarz?",
+                 "F1: Nein, sie ist grün. Und in der Tasche ist ein blauer Schal.",
+                 "M3: Ah ja, hier ist sie.",
+             ]},
+            {"q": "Wann hat Leon Geburtstag?", "options": ["am 3. Juni", "am 13. Juni", "am 30. Juni"], "answer": 1,
+             "dialogue": [
+                 "F3: Wann hast du eigentlich Geburtstag, Leon?",
+                 "M1: Am dreizehnten Juni.",
+                 "F3: Am dreißigsten?",
+                 "M1: Nein, am dreizehnten. Also schon nächste Woche!",
+                 "F3: Oh, dann machen wir eine Party!",
+             ]},
+            {"q": "Wohin geht Frau Krüger?", "options": ["zur Post", "zur Bank", "zur Apotheke"], "answer": 2,
+             "dialogue": [
+                 "M4: Hallo, Frau Krüger! Wohin gehen Sie denn? Zur Post?",
+                 "F2: Nein, zur Apotheke. Ich habe Kopfschmerzen und brauche Tabletten.",
+                 "M4: Oh, gute Besserung!",
+                 "F2: Danke schön.",
+             ]},
+            {"q": "Wie viele Kinder hat Herr Weber?", "options": ["ein Kind", "zwei Kinder", "drei Kinder"], "answer": 0,
+             "dialogue": [
+                 "F1: Herr Weber, haben Sie Kinder?",
+                 "M3: Ja, eine Tochter. Sie ist acht Jahre alt.",
+                 "F1: Nur eine Tochter?",
+                 "M3: Ja. Aber meine Schwester hat drei Kinder. Die sehen wir oft.",
+             ]},
+            {"q": "Was macht Nina am Wochenende?", "options": ["Sie besucht ihre Eltern.", "Sie arbeitet.", "Sie fährt ans Meer."], "answer": 1,
+             "dialogue": [
+                 "M2: Nina, was machst du am Wochenende? Besuchst du wieder deine Eltern?",
+                 "F4: Nein, leider nicht. Ich muss am Samstag und am Sonntag arbeiten. Im Café ist am Wochenende immer viel los.",
+                 "M2: Schade!",
+             ]},
+        ],
+        "teil2": [
+            {"place": "Am Bahnhof", "statement": "Der ICE nach Köln fährt heute nicht.", "answer": True,
+             "text": ["N2: Achtung, eine Durchsage für die Reisenden nach Köln: Der I C E sieben zwei drei fällt heute leider aus. Bitte nehmen Sie den nächsten Zug um fünfzehn Uhr zehn.|Achtung, eine Durchsage für die Reisenden nach Köln: Der ICE 723 fällt heute leider aus. Bitte nehmen Sie den nächsten Zug um 15:10 Uhr."]},
+            {"place": "Im Supermarkt", "statement": "Ein Kilo Erdbeeren kostet heute 3,99 Euro.", "answer": False,
+             "text": ["F3: Heute in unserer Obstabteilung: frische Erdbeeren aus der Region. Das Kilo nur zwei Euro neunundneunzig!|Heute in unserer Obstabteilung: frische Erdbeeren aus der Region. Das Kilo nur 2,99 Euro!"]},
+            {"place": "Im Schwimmbad", "statement": "Das Schwimmbad ist heute bis 21 Uhr geöffnet.", "answer": False,
+             "text": ["M1: Liebe Badegäste, das Schwimmbad schließt heute schon um neunzehn Uhr. Bitte verlassen Sie um achtzehn Uhr fünfundvierzig das Wasser. Vielen Dank.|Liebe Badegäste, das Schwimmbad schließt heute schon um 19 Uhr. Bitte verlassen Sie um 18:45 Uhr das Wasser. Vielen Dank."]},
+            {"place": "Im Kaufhaus", "statement": "Das Restaurant ist im fünften Stock.", "answer": True,
+             "text": ["F2: Herzlich willkommen im Kaufhaus Stern! Unser Restaurant im fünften Stock bietet heute: Spaghetti mit Tomatensoße für nur sechs Euro fünfzig.|Herzlich willkommen im Kaufhaus Stern! Unser Restaurant im 5. Stock bietet heute: Spaghetti mit Tomatensoße für nur 6,50 Euro."]},
+        ],
+        "teil3": [
+            {"q": "Was braucht Felix morgen nicht?", "options": ["seine Bücher", "seine Sportsachen", "sein Pausenbrot"], "answer": 1,
+             "text": ["F1: Guten Tag, Frau Richter, hier ist Paula Engel, die Lehrerin von Felix. Felix hat morgen keinen Sport, die Turnhalle ist geschlossen. Er braucht also seine Sportsachen nicht. Auf Wiederhören."]},
+            {"q": "Wann bringt das Möbelhaus das Sofa?", "options": ["am Mittwochvormittag", "am Mittwochnachmittag", "am Donnerstagvormittag"], "answer": 0,
+             "text": ["M3: Guten Tag, hier ist Möbel Hansen. Herr Kaya, Ihr Sofa ist da. Wir bringen es am Mittwoch zwischen acht und zwölf Uhr. Bitte seien Sie dann zu Hause. Auf Wiederhören.|Guten Tag, hier ist Möbel Hansen. Herr Kaya, Ihr Sofa ist da. Wir bringen es am Mittwoch zwischen 8 und 12 Uhr. Bitte seien Sie dann zu Hause. Auf Wiederhören."]},
+            {"q": "Was möchte Julia mitbringen?", "options": ["einen Salat", "Getränke", "einen Kuchen"], "answer": 2,
+             "text": ["F3: Hallo Sven, hier ist Julia. Danke für die Einladung zum Essen! Ich komme gern. Soll ich einen Nachtisch mitbringen? Ich backe einen Apfelkuchen. Ruf mich kurz an. Tschüs!"]},
+            {"q": "Wo ist der Kochkurs am Freitag?", "options": ["in Raum 5", "im ersten Stock", "im Erdgeschoss"], "answer": 2,
+             "text": ["M2: Hier ist die Volkshochschule. Eine Information für die Teilnehmer vom Kochkurs: Der Kurs am Freitag ist nicht in Raum fünf, sondern in der Küche im Erdgeschoss. Vielen Dank.|Hier ist die Volkshochschule. Eine Information für die Teilnehmer vom Kochkurs: Der Kurs am Freitag ist nicht in Raum 5, sondern in der Küche im Erdgeschoss. Vielen Dank."]},
+            {"q": "Wann kommt Lisa nach Hause?", "options": ["um 18.00 Uhr", "um 19.30 Uhr", "um 20.30 Uhr"], "answer": 1,
+             "text": ["F2: Hallo Mama, hier ist Lisa. Mein Zug hat Verspätung. Ich komme nicht um sechs, sondern erst um halb acht. Bitte wartet nicht mit dem Essen. Bis später!"]},
+        ],
+    },
+    "lesen": {
+        "teil1": [
+            {"type": "Brief an die Nachbarin", "text": "Liebe Frau Schulz,\n\nich bin Ihre neue Nachbarin aus der Wohnung 3b. Mein Name ist Elena Popescu. Ich wohne seit Samstag hier im Haus.\n\nMorgen kommt ein Paket für mich, aber ich bin bis 17 Uhr bei der Arbeit. Können Sie das Paket bitte für mich nehmen? Ich hole es am Abend bei Ihnen ab.\n\nVielen Dank!\nElena Popescu",
+             "items": [
+                 {"s": "Elena wohnt neu im Haus.", "a": True},
+                 {"s": "Elena ist morgen den ganzen Tag zu Hause.", "a": False},
+                 {"s": "Elena holt das Paket am Abend ab.", "a": True},
+             ]},
+            {"type": "SMS", "text": "Hallo Tobi, ich bin noch beim Arzt. Es dauert lange! Kannst du bitte Brot und Milch kaufen? Und vergiss nicht: Heute Abend kommen Oma und Opa zum Essen! Kuss, Steffi",
+             "items": [
+                 {"s": "Steffi ist im Supermarkt.", "a": False},
+                 {"s": "Heute Abend kommen die Großeltern zum Essen.", "a": True},
+             ]},
+        ],
+        "teil2": [
+            {"q": "Sie möchten am Wochenende mit Ihren Kindern etwas unternehmen.",
+             "a": {"site": "www.tierpark-sonnenberg.de", "title": "Tierpark Sonnenberg", "text": "täglich 9–18 Uhr geöffnet\nKinder bis 4 Jahre: Eintritt frei"},
+             "b": {"site": "www.weinkeller-abend.de", "title": "Weinkeller", "text": "Weinprobe für Erwachsene\nSamstag, 19 Uhr"},
+             "answer": "a"},
+            {"q": "Sie möchten einen Computerkurs für Anfänger machen.",
+             "a": {"site": "www.code-profi.de", "title": "Code-Profi", "text": "Programmieren mit Python\nfür Profis"},
+             "b": {"site": "www.pc-einsteiger.de", "title": "PC für Einsteiger", "text": "E-Mail, Internet, Textverarbeitung\nohne Vorkenntnisse"},
+             "answer": "b"},
+            {"q": "Sie suchen ein Zimmer in einer Wohngemeinschaft (WG).",
+             "a": {"site": "www.wg-zimmer.de", "title": "Zimmer frei!", "text": "WG-Zimmer, 18 m², in einer 3er-WG\n380 € warm, ab sofort"},
+             "b": {"site": "www.wg-zimmer.de", "title": "Suche Zimmer!", "text": "Studentin sucht WG-Zimmer\nab 1. Mai, max. 400 €"},
+             "answer": "a"},
+            {"q": "Sie fahren eine Woche in Urlaub. Ihr Hund kann nicht mitkommen.",
+             "a": {"site": "www.tierarzt-wolf.de", "title": "Tierarztpraxis Dr. Wolf", "text": "Sprechstunde\nMo–Fr 9–18 Uhr"},
+             "b": {"site": "www.hundepension-waldblick.de", "title": "Hundepension Waldblick", "text": "Wir passen auf Ihren Hund auf –\nauch für mehrere Tage oder Wochen"},
+             "answer": "b"},
+            {"q": "Sie möchten am Montag ins Museum gehen.",
+             "a": {"site": "www.stadtmuseum.de", "title": "Stadtmuseum", "text": "Di–So 10–18 Uhr\nMontag geschlossen"},
+             "b": {"site": "www.technikmuseum.de", "title": "Technikmuseum", "text": "täglich 9–17 Uhr\nauch montags geöffnet"},
+             "answer": "b"},
+        ],
+        "teil3": [
+            {"where": "An der Universität", "sign": "Mensa heute geschlossen!\nEssen gibt es in der\nCafeteria in Gebäude C.", "s": "Sie können heute in Gebäude C essen.", "a": True},
+            {"where": "Im Parkhaus", "sign": "Parken\n1 Stunde: 2 €\nTageskarte: 10 €", "s": "Zwei Stunden parken kostet 10 Euro.", "a": False},
+            {"where": "Im Kaufhaus", "sign": "Aufzug außer Betrieb!\nBitte benutzen Sie\ndie Rolltreppe.", "s": "Der Aufzug funktioniert nicht.", "a": True},
+            {"where": "Am Kindergarten", "sign": "Liebe Eltern,\nam Freitag, 4. Oktober,\nist der Kindergarten geschlossen.", "s": "Am 4. Oktober können die Kinder in den Kindergarten gehen.", "a": False},
+            {"where": "Im Zug", "sign": "Fahrräder bitte nur\nim ersten und im letzten Wagen!", "s": "Sie dürfen Ihr Fahrrad in jeden Wagen mitnehmen.", "a": False},
+        ],
+    },
+    "schreiben": {
+        "teil1": {
+            "situation": "Ihr Freund Paolo Bianchi möchte seinen Sohn im Sportverein „TSV Grün-Weiß“ anmelden. Im Formular fehlen fünf Informationen. Helfen Sie Paolo.",
+            "text": "Paolos Sohn heißt Luca und ist neun Jahre alt. Luca möchte Fußball spielen. Er hat am Dienstag und am Donnerstag Zeit. Die Familie wohnt in der Lindenstraße 7, 60325 Frankfurt. Paolo bezahlt per Überweisung.",
+            "form_title": "TSV Grün-Weiß – Anmeldung für Kinder",
+            "fields": [
+                {"label": "Familienname", "given": "Bianchi"},
+                {"label": "Vorname des Kindes", "accept": ["luca"]},
+                {"label": "Alter", "accept": ["9", "neun", "9 jahre", "neun jahre"]},
+                {"label": "Adresse", "given": "Lindenstraße 7, 60325 Frankfurt"},
+                {"label": "Sportart", "choice": ["Fußball", "Tennis", "Schwimmen"], "answer": "Fußball"},
+                {"label": "Trainingstage", "accept": ["dienstag und donnerstag", "dienstag, donnerstag", "di und do", "di, do", "dienstag + donnerstag", "donnerstag und dienstag", "di + do", "dienstag/donnerstag", "di/do"]},
+                {"label": "Zahlung", "choice": ["bar", "per Überweisung"], "answer": "per Überweisung"},
+            ],
+        },
+        "teil2": {
+            "task": "Sie haben morgen um 10 Uhr einen Termin bei Dr. Bauer. Sie können nicht kommen. Schreiben Sie an die Praxis.",
+            "points": ["Sagen Sie den Termin ab.", "Warum können Sie nicht kommen?", "Bitten Sie um einen neuen Termin."],
+            "formal": True,
+            "model": "Sehr geehrte Damen und Herren,\n\nich habe morgen um 10 Uhr einen Termin bei Dr. Bauer. Leider kann ich nicht kommen, denn ich muss arbeiten. Können Sie mir bitte einen neuen Termin geben? Am Freitag habe ich Zeit.\n\nMit freundlichen Grüßen\nMaria Lopez",
+        },
+    },
+    "sprechen": {
+        "teil1": {
+            "followup": {"q": "Wie ist Ihre Hausnummer?", "model": "Meine Hausnummer ist 48.", "spoken": "Meine Hausnummer ist achtundvierzig."},
+            "model": "Hallo! Ich heiße Mei Chen. Ich bin neunundzwanzig Jahre alt. Ich komme aus China, aus Shanghai. Jetzt wohne ich in Stuttgart. Ich spreche Chinesisch, Englisch und ein bisschen Deutsch. Ich bin Krankenschwester von Beruf. Meine Hobbys sind Tanzen und Fotografieren.",
+            "model_voice": "F1",
+        },
+        "teil2": {
+            "theme": "Wohnen",
+            "cards": [
+                {"word": "Wohnung", "q": "Wie groß ist deine Wohnung?", "a": "Meine Wohnung hat drei Zimmer. Sie ist ungefähr siebzig Quadratmeter groß."},
+                {"word": "Küche", "q": "Ist deine Küche groß?", "a": "Nein, meine Küche ist klein, aber sie ist sehr praktisch."},
+                {"word": "Miete", "q": "Wie hoch ist deine Miete?", "a": "Meine Miete ist siebenhundert Euro warm."},
+                {"word": "Nachbarn", "q": "Wie sind deine Nachbarn?", "a": "Meine Nachbarn sind sehr nett. Wir trinken manchmal zusammen Kaffee."},
+                {"word": "Garten", "q": "Hast du einen Garten?", "a": "Nein, ich habe keinen Garten, aber einen Balkon."},
+                {"word": "Möbel", "q": "Wo kaufst du Möbel?", "a": "Ich kaufe Möbel im Möbelhaus oder auf dem Flohmarkt."},
+            ],
+        },
+        "teil3": {
+            "cards": [
+                {"icon": "🌡️", "label": "Heizung", "req": "Kannst du bitte die Heizung anmachen? Mir ist kalt.", "resp": "Ja, klar, mache ich."},
+                {"icon": "🧾", "label": "Rechnung", "req": "Die Rechnung, bitte!", "resp": "Gern. Das macht zwölf Euro fünfzig."},
+                {"icon": "📸", "label": "Foto", "req": "Können Sie bitte ein Foto von uns machen?", "resp": "Ja, gern. Bitte lächeln!"},
+                {"icon": "✉️", "label": "Briefmarke", "req": "Ich brauche bitte eine Briefmarke für einen Brief nach Spanien.", "resp": "Gern, das kostet ein Euro zehn."},
+                {"icon": "📺", "label": "Fernseher", "req": "Mach bitte den Fernseher leiser.", "resp": "Oh, Entschuldigung. Ja, sofort."},
+                {"icon": "📋", "label": "Speisekarte", "req": "Bringen Sie mir bitte die Speisekarte.", "resp": "Sehr gern, einen Moment bitte."},
+            ],
+        },
+    },
+})
